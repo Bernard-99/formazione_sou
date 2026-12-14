@@ -19,7 +19,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Caratteri speciali delle regex dimenticati (il punto, le ancore) | 4 | 02 P1 `m.rio`; 02 P2 `^` e `/va.`; 02 P3 `$` |
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
 | Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
-| Redirezione: chi la esegue e quando (la shell, prima del comando) | 3 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07 |
+| Redirezione: chi la esegue e quando (la shell, prima del comando) | 4 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07; settimanale 2026-12-14 |
 | Zero iniziale letto come ottale | 3 | 02 P0; 02 P2; quotidiano 2026-12-09 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
 | Lavoro fermato (Ctrl+Z) creduto terminato | 3 | 25 P0; quotidiano 2026-12-04; `verifica.sh` del port scanner 2026-12-10 |
@@ -28,9 +28,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Assegnazione davanti a un comando (`x=5 cmd`)
 - **Fonte:** [[01-primo-script]] D4; [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-04 ❌ mensile · 2026-12-07 ❌ settimanale (risposto `1` e `1`: non visto che `bash -c` riceve `x=2` nell'ambiente)
-- **Forme usate:** crocette, `x=5; x=9 echo "$x"; echo "$x"` (2026-12-04); crocette, `x=2 bash -c 'echo $x'` poi `echo $x` (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-04 ❌ mensile · 2026-12-07 ❌ settimanale (risposto `1` e `1`: non visto che `bash -c` riceve `x=2` nell'ambiente) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** crocette, `x=5; x=9 echo "$x"; echo "$x"` (2026-12-04); crocette, `x=2 bash -c 'echo $x'` poi `echo $x` (2026-12-07); aperta, `LANG=C sort` e `LANG=C; sort` (2026-12-14)
 
 ### Dove finisce il nome di una variabile (`$nomeX`, `${nome}`)
 - **Fonte:** [[01-primo-script]] P0
@@ -52,9 +52,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### I permessi sono metadati dell'inode
 - **Fonte:** [[01-primo-script]] D27
-- **Livello:** 0 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-11 ◐ quotidiano (prima «resta `f`, manca la ricorsione», poi «contano i permessi di `f`»; con «il nome sta nella cartella» arrivato a `d` scrivibile, `0`, `ls` vuoto)
-- **Forme usate:** previsione, `ln a b`, `chmod 600 a`, `mv a c`: permessi di `b` e `c` (2026-12-04); previsione, `rm -f d/f` con `f` a 444 e `d` scrivibile (2026-12-11)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-11 ◐ quotidiano (prima «resta `f`, manca la ricorsione», poi «contano i permessi di `f`»; con «il nome sta nella cartella» arrivato a `d` scrivibile, `0`, `ls` vuoto) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** previsione, `ln a b`, `chmod 600 a`, `mv a c`: permessi di `b` e `c` (2026-12-04); previsione, `rm -f d/f` con `f` a 444 e `d` scrivibile (2026-12-11); crocette, `rm -f d/f` con `d` a 555 e `f` a 644 (2026-12-14)
 
 ### `"$@"` e `"$*"`: i confini fra argomenti
 - **Fonte:** [[01-primo-script]] P2, D21
@@ -82,15 +82,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Confronto lessicografico: `<` in `[ ]` e `[[ ]]`, `-lt`
 - **Fonte:** [[02-decisioni]] P0 D5; P2
-- **Livello:** 1 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ✅ quotidiano
-- **Forme usate:** previsione, 80 e 100 con `<` in `[[ ]]`, `-lt` in `[ ]` e `<` in `[ ]` (2026-12-03); trova l'errore, avviso disco con `[[ $uso > 90 ]]` su 8, 95, 100 (2026-12-10)
+- **Livello:** 2 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ✅ quotidiano · 2026-12-14 ✅ settimanale
+- **Forme usate:** previsione, 80 e 100 con `<` in `[[ ]]`, `-lt` in `[ ]` e `<` in `[ ]` (2026-12-03); trova l'errore, avviso disco con `[[ $uso > 90 ]]` su 8, 95, 100 (2026-12-10); previsione, `[[ $uso > 90 ]]` con `uso=100` (2026-12-14)
 
 ### Ottale e decimale: `-eq` in `[ ]`, `(( ))`, `-lt` in `[[ ]]`, `10#`
 - **Fonte:** [[02-decisioni]] P0 D6; P2
-- **Livello:** 1 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-09 ◐ quotidiano (decimali `08` nella virgola fissa, visto con il caso `19.08`)
-- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01); trovare l'errore, `19.08` spezzato e passato a `$(( ))` (2026-12-09)
+- **Livello:** 2 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-09 ◐ quotidiano (decimali `08` nella virgola fissa, visto con il caso `19.08`) · 2026-12-14 ✅ settimanale
+- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01); trovare l'errore, `19.08` spezzato e passato a `$(( ))` (2026-12-09); crocette, `n=08; (( n > 5 ))` (2026-12-14)
 
 ### Modello o stringa letterale a destra di `==` in `[[ ]]`
 - **Fonte:** [[02-decisioni]] P0 D7
@@ -112,9 +112,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Redirezioni: `2>&1` sposta il canale 2, non scrive su stderr
 - **Fonte:** [[02-decisioni]] P1; [[laboratorio-port-scanner]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-07 ❌ lezione (`echo … 2>&1` per scrivere su stderr in `estrai.sh`; non ricordava come mandare stdout su stderr) · 2026-12-10 ◐ lezione (`nc … 22 2>/dev/null` mostra ancora il banner: concluso «è stderr»; rileggendo quale canale aveva buttato, arrivato a stdout)
-- **Forme usate:** crocette, `echo … 2>&1` in uno script lanciato con `> out.txt 2> err.txt` (2026-12-03)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-07 ❌ lezione (`echo … 2>&1` per scrivere su stderr in `estrai.sh`; non ricordava come mandare stdout su stderr) · 2026-12-10 ◐ lezione (`nc … 22 2>/dev/null` mostra ancora il banner: concluso «è stderr»; rileggendo quale canale aveva buttato, arrivato a stdout) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** crocette, `echo … 2>&1` in uno script lanciato con `> out.txt 2> err.txt` (2026-12-03); trovare l'errore, `errore() { echo … 2>&1; }` con `2>/dev/null` (2026-12-14)
 
 ### Il codice di uscita di un `while`
 - **Fonte:** [[02-decisioni]] P1
@@ -334,9 +334,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### In una pipe il comando di destra deve leggere da stdin (`-f -`)
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ❌ lezione (`gzip -dc … | tar … -f "$BASE_AR"`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-04 ❌ lezione (`gzip -dc … | tar … -f "$BASE_AR"`) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** trovare l'errore, `gzip -dc backup.tar.gz | tar -xf backup.tar` (2026-12-14)
 
 ### `case`: vince il primo modello che corrisponde (`*.gz` prima di `*.tar.gz`)
 - **Fonte:** [[02-decisioni]] P3
@@ -352,9 +352,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### La redirezione `>` svuota il file prima che il comando parta (`cmd X > X`)
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse)
-- **Forme usate:** previsione, `gzip -dc n.gz > n.gz`, poi `echo "codice $?"` e `wc -c < n.gz` (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse) · 2026-12-14 ◐ settimanale (detto «saranno sempre 3 righe»; con l'indizio su chi esegue `sort` e `>` arrivato a 0)
+- **Forme usate:** previsione, `gzip -dc n.gz > n.gz`, poi `echo "codice $?"` e `wc -c < n.gz` (2026-12-07); previsione, `sort elenco.txt > elenco.txt; wc -l < elenco.txt` (2026-12-14)
 
 ### Il nome non garantisce il contenuto: `file`, `file -z`, `gzip -dc | file -`
 - **Fonte:** [[02-decisioni]] P3 D21-D22
@@ -364,9 +364,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### La divisione intera tronca verso lo zero; segno del resto
 - **Fonte:** [[14-aritmetica]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-07 ❌ lezione (regola «fino a .5 per difetto»: previsto `9/5` = 2) · 2026-12-09 ❌ quotidiano (`-17 % 5` = 2: quoziente giusto, segno del resto no)
-- **Forme usate:** crocette, `$((-17 / 5)) $((-17 % 5))` (2026-12-09)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-07 ❌ lezione (regola «fino a .5 per difetto»: previsto `9/5` = 2) · 2026-12-09 ❌ quotidiano (`-17 % 5` = 2: quoziente giusto, segno del resto no) · 2026-12-14 ❌ settimanale (`-17 % 5`: detto 2, è -2; quoziente -3 giusto)
+- **Forme usate:** crocette, `$((-17 / 5)) $((-17 % 5))` (2026-12-09); crocette, `$(( -17 \/ 5 )) $(( -17 % 5 ))` (2026-12-14)
 
 ### Valore posizionale nelle basi (`2#1010`, `16#ff`)
 - **Fonte:** [[14-aritmetica]] P0 D3
@@ -376,15 +376,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Operatori sui bit (`&`, `|`, `^`, `<<`)
 - **Fonte:** [[14-aritmetica]] P0 D5
-- **Livello:** 1 · **Prossima:** 2026-12-23
-- **Esiti:** 2026-12-07 ❌ lezione («non so come si usano», arrivato riducendo) · 2026-12-09 ✅ quotidiano
-- **Forme usate:** crocette, `$((5 & 4)) $((5 | 2)) $((1 << 3))` (2026-12-09)
+- **Livello:** 2 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-07 ❌ lezione («non so come si usano», arrivato riducendo) · 2026-12-09 ✅ quotidiano · 2026-12-14 ✅ quotidiano (precedenza: `1 << 2 + 1` = 8) · 2026-12-14 ◐ quotidiano (previsione: numeri giusti, perché «bitwise prima di and»; con l'indizio che anche `&` è sui bit, arrivato a shift prima, 1020, poi `& 255`)
+- **Forme usate:** crocette, `$((5 & 4)) $((5 | 2)) $((1 << 3))` (2026-12-09); crocette, `$(( 1 << 2 + 1 ))` (2026-12-14); previsione, `m=$(( 255 << 2 & 255 ))` e `10 & m` (2026-12-14)
 
 ### Complemento a due: `~0` = −1
 - **Fonte:** [[14-aritmetica]] P0 D5
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-07 ❌ lezione (previsto 1, poi `2^64`) · 2026-12-09 ◐ quotidiano (detto solo «bit del segno acceso»; arrivato con `1111 + 0001` a 4 bit)
-- **Forme usate:** aperta, perché `$((~0))` è −1 e non un numero enorme (2026-12-09)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 1, poi `2^64`) · 2026-12-09 ◐ quotidiano (detto solo «bit del segno acceso»; arrivato con `1111 + 0001` a 4 bit) · 2026-12-14 ✅ settimanale (a 4 bit: `1010` = −8 + 2)
+- **Forme usate:** aperta, perché `$((~0))` è −1 e non un numero enorme (2026-12-09); aperta, perché `$(( ~5 ))` vale −6 (2026-12-14)
 
 ### La shell non legge i decimali (`$((1.5 + 1))` è un errore)
 - **Fonte:** [[14-aritmetica]] P0 D8
@@ -522,9 +522,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
 - **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8; [[laboratorio-port-scanner-basi-rete]] D5
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`») · 2026-12-10 ◐ lezione (perché `sshd` ha due socket sulla 22: prima «deve poter ricevere input»; con `inet`/`inet6` di `lo` arrivato a uno per IPv4 e uno per IPv6) · 2026-12-10 ✅ lezione (D9: da fuori solo la 22, non `127.0.0.1:5432`)
-- **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`») · 2026-12-10 ◐ lezione (perché `sshd` ha due socket sulla 22: prima «deve poter ricevere input»; con `inet`/`inet6` di `lo` arrivato a uno per IPv4 e uno per IPv6) · 2026-12-10 ✅ lezione (D9: da fuori solo la 22, non `127.0.0.1:5432`) · 2026-12-14 ◐ quotidiano (detto «ascolta solo sul loopback»; `0.0.0.0` come «provare a stabilire la connessione con 0.0.0.0»; con `sshd` in `ss` arrivato a «da tutte»)
+- **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10); aperta, `http.server --bind 127.0.0.1` raggiunto dalla Rocky, e con `0.0.0.0` (2026-12-14)
 
 ### L'indirizzo IP appartiene all'interfaccia, non alla macchina; il loopback è un'interfaccia virtuale
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D1
@@ -534,15 +534,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Socket in ascolto: il programma chiede la porta al kernel (`socket`, `bind`, `listen`, `accept`)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D4
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-10 ◐ lezione (prima: il kernel «deve sapere a che porta corrisponde ogni numero», confuso con `/etc/services`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-10 ◐ lezione (prima: il kernel «deve sapere a che porta corrisponde ogni numero», confuso con `/etc/services`) · 2026-12-14 ✅ settimanale
+- **Forme usate:** crocette, come il kernel sa a chi consegnare un `SYN` sulla 22 (2026-12-14)
 
 ### Sottorete: prefisso, maschera, rete (AND) e broadcast (bit host a 1)
 - **Fonte:** [[14-aritmetica]] P1 D19
-- **Livello:** 0 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-11 ❌ lezione (perché la rete di `192.168.10.37/22` è `192.168.8.0`: «non ho ancora studiato reti», lezione al volo)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-11 ❌ lezione (perché la rete di `192.168.10.37/22` è `192.168.8.0`: «non ho ancora studiato reti», lezione al volo) · 2026-12-14 ❌ quotidiano (rete di `172.16.5.200/23`: scelto `172.16.0.0`, giusta `172.16.4.0`) · 2026-12-14 ✅ quotidiano (maschera di `/20`) · 2026-12-14 ❌ quotidiano (broadcast con gli operatori sui bit: «non lo so, spiegami») · 2026-12-14 ◐ quotidiano (perché 254 host in un `/24`: «per natura»; arrivato al broadcast che raggiunge tutti, poi «il gateway» per l'indirizzo di rete, con la riga `via` arrivato al nome della rete)
+- **Forme usate:** crocette, rete di `172.16.5.200/23` (2026-12-14); crocette, maschera di `/20` (2026-12-14); aperta, broadcast da rete e maschera con gli operatori sui bit (2026-12-14); aperta, i due indirizzi esclusi in un `/24` (2026-12-14)
 
 ### Socket e descrittore: l'oggetto nel kernel e il numero del processo (`socket:[ino]`)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] passo 3
@@ -564,9 +564,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Uno script con `nc` che torna sempre: stdin da `/dev/null`, `timeout` (124), `-w` per la connessione
 - **Fonte:** [[laboratorio-port-scanner]] P4
-- **Livello:** 0 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-10 ❌ lezione (soluzione chiesta) · 2026-12-11 ❌ quotidiano (124 letto come «host inesistente») · 2026-12-11 ◐ quotidiano (aperta: detto cosa sono i tre pezzi, non cosa riparano; «all'infinito» per il `SYN` senza risposta, poi con il conto 127 s; «non so» sul servizio muto, arrivato con le due parti che non chiudono)
-- **Forme usate:** crocette, cosa vuol dire il codice 124 di `timeout 3 nc -w 2` (2026-12-11); aperta, quale caso ripara ciascuno di `< /dev/null`, `-w 2`, `timeout 3` (2026-12-11)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-10 ❌ lezione (soluzione chiesta) · 2026-12-11 ❌ quotidiano (124 letto come «host inesistente») · 2026-12-11 ◐ quotidiano (aperta: detto cosa sono i tre pezzi, non cosa riparano; «all'infinito» per il `SYN` senza risposta, poi con il conto 127 s; «non so» sul servizio muto, arrivato con le due parti che non chiudono) · 2026-12-14 ❌ quotidiano (124 letto come «firewall che scarta il `SYN`»: lì scade prima `-w 2`, codice 1)
+- **Forme usate:** crocette, cosa vuol dire il codice 124 di `timeout 3 nc -w 2` (2026-12-11); aperta, quale caso ripara ciascuno di `< /dev/null`, `-w 2`, `timeout 3` (2026-12-11); crocette, 124 con l'opzione «firewall che scarta» (2026-12-14)
 
 ### Porta chiusa: risponde il kernel del target con `RST` («Connection refused»)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D7
@@ -582,24 +582,30 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
 - **Fonte:** [[laboratorio-port-scanner]] extra firewall
-- **Livello:** 0 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-11 ❌ quotidiano («non so»)
-- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio»)
+- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-10 ❌ quotidiano («non so niente di reti») · 2026-12-10 ✅ lezione ([[laboratorio-port-scanner-basi-rete]] D8: ping riuscito, la 23 resta da provare)
-- **Forme usate:** crocette, cosa sai dopo un ping riuscito (2026-12-10)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-10 ❌ quotidiano («non so niente di reti») · 2026-12-10 ✅ lezione ([[laboratorio-port-scanner-basi-rete]] D8: ping riuscito, la 23 resta da provare) · 2026-12-14 ✅ settimanale
+- **Forme usate:** crocette, cosa sai dopo un ping riuscito (2026-12-10); crocette, cosa si sa di sicuro se `ping` risponde (2026-12-14)
 
 ### Somma di controllo: integrità sì, autenticità solo con la firma
 - **Fonte:** [[laboratorio-port-scanner]] P0
-- **Livello:** 1 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-10 ✅ quotidiano
-- **Forme usate:** crocette, `SHA512SUMS` dallo stesso server (2026-12-10)
+- **Livello:** 2 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-12-10 ✅ quotidiano · 2026-12-14 ✅ settimanale
+- **Forme usate:** crocette, `SHA512SUMS` dallo stesso server (2026-12-10); crocette, ISO e `SHA512SUMS` dallo stesso server (2026-12-14)
 
 ### Cosa eredita un clone di VirtualBox (disco, chiavi, nome host) e cosa no (il MAC)
 - **Fonte:** [[laboratorio-port-scanner]] P0
 - **Livello:** 1 · **Prossima:** 2026-12-24
 - **Esiti:** 2026-12-10 ✅ quotidiano
 - **Forme usate:** crocette, cosa è diverso dopo `clonevm` (2026-12-10)
+
+### VirtualBox in NAT: una rete privata per ogni VM, per questo `10.0.2.15` su tutte
+- **Fonte:** [[laboratorio-port-scanner]] P2
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ settimanale («reti compartimentate», poi «due schede diverse»; risposta chiesta)
+- **Forme usate:** aperta, come Rocky e Debian in NAT hanno lo stesso `10.0.2.15` senza conflitto (2026-12-14)
