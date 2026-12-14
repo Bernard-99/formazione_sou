@@ -14,7 +14,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 | Schema | Volte | Dove |
 |---|---|---|
-| Assegnazione davanti al comando (`x=… cmd`) letta come assegnazione normale | 5 | 01 D4; 02 P2 (due volte); mensile 2026-12-04; settimanale 2026-12-07 |
+| Assegnazione davanti al comando (`x=… cmd`) letta come assegnazione normale | 6 | 01 D4; 02 P2 (due volte); mensile 2026-12-04; settimanale 2026-12-07; domande sul port scanner 2026-12-14 |
 | Confronto lessicografico usato al posto di quello numerico | 2 | 02 P0; 02 P2 |
 | Caratteri speciali delle regex dimenticati (il punto, le ancore) | 4 | 02 P1 `m.rio`; 02 P2 `^` e `/va.`; 02 P3 `$` |
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
@@ -28,9 +28,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Assegnazione davanti a un comando (`x=5 cmd`)
 - **Fonte:** [[01-primo-script]] D4; [[02-decisioni]] P2
-- **Livello:** 1 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-04 ❌ mensile · 2026-12-07 ❌ settimanale (risposto `1` e `1`: non visto che `bash -c` riceve `x=2` nell'ambiente) · 2026-12-14 ✅ quotidiano
-- **Forme usate:** crocette, `x=5; x=9 echo "$x"; echo "$x"` (2026-12-04); crocette, `x=2 bash -c 'echo $x'` poi `echo $x` (2026-12-07); aperta, `LANG=C sort` e `LANG=C; sort` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-04 ❌ mensile · 2026-12-07 ❌ settimanale (risposto `1` e `1`: non visto che `bash -c` riceve `x=2` nell'ambiente) · 2026-12-14 ✅ quotidiano · 2026-12-14 ❌ domande sul port scanner (`LC_ALL=C timeout … nc`: creduto che valga solo per `timeout` e non passi a `nc`; l'ambiente si eredita)
+- **Forme usate:** crocette, `x=5; x=9 echo "$x"; echo "$x"` (2026-12-04); crocette, `x=2 bash -c 'echo $x'` poi `echo $x` (2026-12-07); aperta, `LANG=C sort` e `LANG=C; sort` (2026-12-14); crocette, `LC_ALL=C timeout 3 nc …`: per chi vale (2026-12-14)
 
 ### Dove finisce il nome di una variabile (`$nomeX`, `${nome}`)
 - **Fonte:** [[01-primo-script]] P0
@@ -190,9 +190,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Togliere prefisso e suffisso: `#`, `##`, `%`, `%%` (più corto e più lungo)
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 1 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-01 ◐ quotidiano · 2026-12-01 ❌ lezione (`${ARCHIVIO%%\.*}` su `dati/pacchetto.tar.gz` letto come «basename senza suffisso»: la cartella resta, `%%` taglia dal primo punto) · 2026-12-01 ❌ lezione (di nuovo: `${BASE_AR%%\.*}` su un percorso con un punto in una cartella dava `/tmp/tmp.tar`) · 2026-12-07 ✅ settimanale
-- **Forme usate:** previsione, `foto.2024.jpg` con i quattro operatori (2026-12-01); crocette, `${p##*.}` e `${p%%.*}` su `/srv/backup.2026.tar.gz` (2026-12-07)
+- **Livello:** 2 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-12-01 ◐ quotidiano · 2026-12-01 ❌ lezione (`${ARCHIVIO%%\.*}` su `dati/pacchetto.tar.gz` letto come «basename senza suffisso»: la cartella resta, `%%` taglia dal primo punto) · 2026-12-01 ❌ lezione (di nuovo: `${BASE_AR%%\.*}` su un percorso con un punto in una cartella dava `/tmp/tmp.tar`) · 2026-12-07 ✅ settimanale · 2026-12-14 ✅ domande sul port scanner
+- **Forme usate:** previsione, `foto.2024.jpg` con i quattro operatori (2026-12-01); crocette, `${p##*.}` e `${p%%.*}` su `/srv/backup.2026.tar.gz` (2026-12-07); crocette, `${0##*/}` su `/home/remoto/bin/port-scanner.sh` (2026-12-14)
 
 ### `gzip`: sostituisce il file, l'intestazione tiene nome e mtime
 - **Fonte:** [[02-decisioni]] P3
@@ -286,9 +286,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### L'ordine delle espansioni: graffe prima dei parametri, tilde fra virgolette
 - **Fonte:** [[13-espansioni]] P0, P1, P3
-- **Livello:** 1 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-04 ✅ mensile
-- **Forme usate:** previsione, `{1..3} {1..$n} "{1..3}"` e `~ "~"` (2026-12-04)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-14 ❌ domande sul port scanner (`for p in {$inizio..$fine}`: creduto che il ciclo non giri; gira una volta con la parola `{20..22}`)
+- **Forme usate:** previsione, `{1..3} {1..$n} "{1..3}"` e `~ "~"` (2026-12-04); crocette, `for porta in {$inizio..$fine}` con 20 e 22 (2026-12-14)
 
 ### Divisione in parole: un nome con lo spazio passato a un comando
 - **Fonte:** [[01-primo-script]] P0, P3; [[02-decisioni]] P1
@@ -373,6 +373,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 1 · **Prossima:** 2026-12-23
 - **Esiti:** 2026-12-07 ❌ lezione (`2#1010` = 9, `16#ff` = 240) · 2026-12-09 ✅ quotidiano
 - **Forme usate:** crocette, `$((8#17)) $((2#110))` (2026-12-09)
+
+### Overflow a 64 bit: un numero enorme in `$(( ))` gira e può rientrare nell'intervallo
+- **Fonte:** [[port-scanner]] (`controlla_porta`, `${#1} <= 5`)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ domande sul port scanner (creduto che il limite di 5 cifre serva a non passare a `nc` una stringa lunga; `18446744073709551617` vale 1)
+- **Forme usate:** crocette, perché `${#1} <= 5` prima del controllo 1-65535 (2026-12-14)
 
 ### Operatori sui bit (`&`, `|`, `^`, `<<`)
 - **Fonte:** [[14-aritmetica]] P0 D5
@@ -583,8 +589,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
 - **Fonte:** [[laboratorio-port-scanner]] extra firewall
 - **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio»)
-- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14)
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio»)
+- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
