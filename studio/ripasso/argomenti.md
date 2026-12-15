@@ -20,7 +20,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
 | Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
 | Redirezione: chi la esegue e quando (la shell, prima del comando) | 4 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07; settimanale 2026-12-14 |
-| Zero iniziale letto come ottale | 3 | 02 P0; 02 P2; quotidiano 2026-12-09 |
+| Zero iniziale letto come ottale | 4 | 02 P0; 02 P2; quotidiano 2026-12-09; quotidiano 2026-12-15 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
 | Lavoro fermato (Ctrl+Z) creduto terminato | 3 | 25 P0; quotidiano 2026-12-04; `verifica.sh` del port scanner 2026-12-10 |
 
@@ -88,9 +88,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Ottale e decimale: `-eq` in `[ ]`, `(( ))`, `-lt` in `[[ ]]`, `10#`
 - **Fonte:** [[02-decisioni]] P0 D6; P2
-- **Livello:** 2 · **Prossima:** 2027-01-13
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-09 ◐ quotidiano (decimali `08` nella virgola fissa, visto con il caso `19.08`) · 2026-12-14 ✅ settimanale
-- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01); trovare l'errore, `19.08` spezzato e passato a `$(( ))` (2026-12-09); crocette, `n=08; (( n > 5 ))` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-09 ◐ quotidiano (decimali `08` nella virgola fissa, visto con il caso `19.08`) · 2026-12-14 ✅ settimanale · 2026-12-15 ❌ quotidiano (`00000022` letto come 22 dentro `(( ))`; vale 18)
+- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01); trovare l'errore, `19.08` spezzato e passato a `$(( ))` (2026-12-09); crocette, `n=08; (( n > 5 ))` (2026-12-14); di passaggio, `00000022` proposto come porta nell'aperta sull'overflow (2026-12-15)
 
 ### Modello o stringa letterale a destra di `==` in `[[ ]]`
 - **Fonte:** [[02-decisioni]] P0 D7
@@ -274,9 +274,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Chiavi ssh: `authorized_keys`, `known_hosts`, `ssh-copy-id`
 - **Fonte:** [[laboratorio-chiave-ssh-github]]; resoconto W45
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ◐ mensile
-- **Forme usate:** crocette, cosa fa `ssh-copy-id utente@server` (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-15 ✅ quotidiano
+- **Forme usate:** crocette, cosa fa `ssh-copy-id utente@server` (2026-12-04); aperta, «REMOTE HOST IDENTIFICATION HAS CHANGED» dopo la reinstallazione della Debian (2026-12-15)
 
 ### `read` e l'ultima riga senza a capo
 - **Fonte:** [[13-espansioni]] P2
@@ -286,15 +286,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### L'ordine delle espansioni: graffe prima dei parametri, tilde fra virgolette
 - **Fonte:** [[13-espansioni]] P0, P1, P3
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-14 ❌ domande sul port scanner (`for p in {$inizio..$fine}`: creduto che il ciclo non giri; gira una volta con la parola `{20..22}`)
-- **Forme usate:** previsione, `{1..3} {1..$n} "{1..3}"` e `~ "~"` (2026-12-04); crocette, `for porta in {$inizio..$fine}` con 20 e 22 (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-14 ❌ domande sul port scanner (`for p in {$inizio..$fine}`: creduto che il ciclo non giri; gira una volta con la parola `{20..22}`) · 2026-12-15 ✅ quotidiano
+- **Forme usate:** previsione, `{1..3} {1..$n} "{1..3}"` e `~ "~"` (2026-12-04); crocette, `for porta in {$inizio..$fine}` con 20 e 22 (2026-12-14); previsione, `echo file{1..$n}.txt` e `$?` (2026-12-15)
 
 ### Divisione in parole: un nome con lo spazio passato a un comando
 - **Fonte:** [[01-primo-script]] P0, P3; [[02-decisioni]] P1
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ◐ mensile
-- **Forme usate:** previsione, `touch $f` con `f="mio file.txt"`, poi `[ -f "$f" ]` e `ls | wc -l` (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-15 ✅ quotidiano
+- **Forme usate:** previsione, `touch $f` con `f="mio file.txt"`, poi `[ -f "$f" ]` e `ls | wc -l` (2026-12-04); trovare l'errore, `du -sh $backup` con `/srv/dati vecchi` (2026-12-15)
 
 ### La pipe: un buffer fisso nel kernel, chi è veloce aspetta, `SIGPIPE` se nessuno legge
 - **Fonte:** resoconto W45; [[12-processi-pipe-subshell]]
@@ -358,9 +358,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il nome non garantisce il contenuto: `file`, `file -z`, `gzip -dc | file -`
 - **Fonte:** [[02-decisioni]] P3 D21-D22
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ◐ quotidiano
-- **Forme usate:** aperta, un `.gz` singolo rinominato `backup.tar.gz` passato a `estrai.sh`; esperimento con `file -b --mime-type` sul vero e sul falso (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-07 ◐ quotidiano · 2026-12-15 ❌ quotidiano (scelto `file -b --mime-type`, che dice `application/gzip` per tutti e due)
+- **Forme usate:** aperta, un `.gz` singolo rinominato `backup.tar.gz` passato a `estrai.sh`; esperimento con `file -b --mime-type` sul vero e sul falso (2026-12-07); crocette, quale comando rivela che `log.tar.gz` non contiene un tar (2026-12-15)
 
 ### La divisione intera tronca verso lo zero; segno del resto
 - **Fonte:** [[14-aritmetica]] P0 D1
@@ -376,9 +376,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Overflow a 64 bit: un numero enorme in `$(( ))` gira e può rientrare nell'intervallo
 - **Fonte:** [[port-scanner]] (`controlla_porta`, `${#1} <= 5`)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ domande sul port scanner (creduto che il limite di 5 cifre serva a non passare a `nc` una stringa lunga; `18446744073709551617` vale 1)
-- **Forme usate:** crocette, perché `${#1} <= 5` prima del controllo 1-65535 (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-14 ❌ domande sul port scanner (creduto che il limite di 5 cifre serva a non passare a `nc` una stringa lunga; `18446744073709551617` vale 1) · 2026-12-15 ◐ quotidiano (prima `00000022`, poi «32 bit, dà errore», poi «un IP»; arrivato a 2⁶⁴ + 22 = 22 con la domanda ridotta)
+- **Forme usate:** crocette, perché `${#1} <= 5` prima del controllo 1-65535 (2026-12-14); aperta, trovare un argomento che supera `(( $1 >= 1 && $1 <= 65535 ))` (2026-12-15)
 
 ### Operatori sui bit (`&`, `|`, `^`, `<<`)
 - **Fonte:** [[14-aritmetica]] P0 D5
@@ -534,9 +534,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### L'indirizzo IP appartiene all'interfaccia, non alla macchina; il loopback è un'interfaccia virtuale
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D1
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-10 ◐ lezione (IP «della macchina», loopback come cosa «che fa la scheda»; con l'esempio Wi-Fi più cavo arrivato a un indirizzo per scheda)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-10 ◐ lezione (IP «della macchina», loopback come cosa «che fa la scheda»; con l'esempio Wi-Fi più cavo arrivato a un indirizzo per scheda) · 2026-12-15 ✅ quotidiano
+- **Forme usate:** crocette, Mac con Wi-Fi e cavo: quanti indirizzi e dove sta `127.0.0.1` (2026-12-15)
 
 ### Socket in ascolto: il programma chiede la porta al kernel (`socket`, `bind`, `listen`, `accept`)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D4
@@ -615,3 +615,39 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-21
 - **Esiti:** 2026-12-14 ❌ settimanale («reti compartimentate», poi «due schede diverse»; risposta chiesta)
 - **Forme usate:** aperta, come Rocky e Debian in NAT hanno lo stesso `10.0.2.15` senza conflitto (2026-12-14)
+
+### LVM e XFS: lo spazio libero nel VG serve a far crescere, perché XFS non si riduce
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ quotidiano (non ricordato)
+- **Forme usate:** crocette, perché 1,4 GiB liberi nel VG della Rocky (2026-12-15)
+
+### `wipefs` cancella le firme, non i dati: una partizione allo stesso punto ritrova il vecchio filesystem
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-15 ✅ quotidiano
+- **Forme usate:** crocette, vecchio `xfs` su `sda1` dopo `wipefs` (2026-12-15)
+
+### UEFI: le voci di avvio nella NVRAM vengono prima dell'ordine di VirtualBox
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-15 ✅ quotidiano
+- **Forme usate:** crocette, il DVD primo nell'ordine ma parte il vecchio sistema (2026-12-15)
+
+### Prenotazione DHCP legata al MAC (`dhcpserver modify --fixed-address`)
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il nome host)
+- **Forme usate:** crocette, a cosa è legata la prenotazione di `.4` (2026-12-15)
+
+### `Destination Host Unreachable`: lo dice il kernel di chi manda, quando nessuno risponde all'ARP
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il router `10.0.2.2`)
+- **Forme usate:** crocette, `ping` dalla Rocky verso la Debian spenta (2026-12-15)
+
+### MBR: quattro voci, la partizione estesa contiene le logiche, numerate da 5
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ quotidiano (prima «l'estesa serve per partizioni più grandi» e «numeri assegnati a caso dal kernel»; arrivato con i 64 byte della tabella)
+- **Forme usate:** aperta, perché la swap della Debian è `sda5` e a cosa serve l'estesa (2026-12-15)
