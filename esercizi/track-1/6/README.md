@@ -19,8 +19,8 @@ Riuscire ad autenticasi tramite chiavi ssh sul server
 | 1 | Scelta della VM | ✅ `rock_clone`, il server con Apache |
 | 2 | Scadenze in `/etc/login.defs` (90 giorni, preavviso 5) | ✅ `PASS_MAX_DAYS 90`, `PASS_WARN_AGE 5` |
 | 3 | Cinque utenti da riga di comando, stessa password | ✅ `user1`-`user5`, hash SHA-512, 90/5 in `shadow`, login via ssh |
-| 4 | Coppia di chiavi RSA con `ssh-keygen` | ⏳ |
-| 5 | Accesso al server con le chiavi | — |
+| 4 | Coppia di chiavi RSA con `ssh-keygen` | ✅ RSA 4096 sul Mac, `~/.ssh/id_rsa`, senza passphrase |
+| 5 | Accesso al server con le chiavi | ⏳ |
 
 ## Implementazione
 
@@ -61,6 +61,20 @@ user1:$6$kN2sQe4v…:20802:0:90:5:::
 Campo 3 `20802` = 2026-12-15 (ultimo cambio), 4 `0`, 5 `90`, 6 `5`: le regole di `login.defs` sono arrivate. Campi 7 e 8 (inattività e scadenza dell'account) vuoti.
 
 Prova: `ssh -p 2225 user1@127.0.0.1` dal Mac, entrato con la password.
+
+Scadenza dell'account (campo 8, `usermod -e`) e inattività (campo 7, `-f`) lasciate vuote, per scelta: la scadenza dell'account è una data assoluta che non si ripete e chiude l'account finché root non la sposta, adatta a un contratto a termine. Quella che si ripete ogni 90 giorni è la password, già impostata.
+
+### Coppia di chiavi RSA
+
+Generata sul Mac, il client: la privata resta lì, la pubblica va sul server.
+
+```
+ssh-keygen -t rsa -b 4096
+```
+
+- `~/.ssh/id_rsa` (privata, `600`) e `~/.ssh/id_rsa.pub` (pubblica, `644`); il nome di default era libero, sul Mac c'era solo `id_ed25519`.
+- Fingerprint `SHA256:eWKhAQQbxnCUN7fE/VhA4aUUBp/pdXJ63pJ9pOsyQF0`, 4096 bit.
+- Senza passphrase: chi copia `id_rsa` può usarla.
 
 Approfondimento: [[password-shadow|Password e scadenze]].
 
