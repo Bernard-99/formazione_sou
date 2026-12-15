@@ -134,6 +134,7 @@ Dopo un riavvio la Debian ha di nuovo `192.168.77.4` ✅. Inoltri invariati: `ro
 
    `--permanent` scrive su disco, `--reload` lo rende attivo adesso.
 9. `curl -v 192.168.77.3` dalla Debian → `HTTP/1.1 200 OK`, «Hello DevOpsTribe!» ✅
+10. Prova dopo il riavvio della Rocky: `uptime` sulla Rocky alle 12:49:15 dice `up 0 min`, il `curl` dalla Debian ha `Date: 11:49:22 GMT` (12:49:22 in Italia) e risponde ancora ✅. `enable` e `--permanent` reggono il riavvio.
 
 ## Da fare
 
