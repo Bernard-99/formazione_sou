@@ -102,3 +102,15 @@ Approfondimento: [[ssh|Come funziona SSH]].
 Approfondimento: [[password-shadow|Password e scadenze]].
 
 ## Resoconto
+
+Ho scelto la Rocky, perché è il server dello step 5, quello con Apache, e l'ultimo punto chiede di autenticarsi con le chiavi sul server.
+
+Le scadenze le ho impostate in `/etc/login.defs` prima di creare gli utenti: `PASS_MAX_DAYS` da `99999`, che in pratica vuol dire mai, a `90`, e `PASS_WARN_AGE` da `7` a `5`. All'inizio avevo letto `PASS_MIN_DAYS` e `PASS_MAX_DAYS` come un intervallo da cui scegliere quando si crea l'utente, ma sono due regole diverse: la durata massima della password e il tempo minimo fra due cambi. Per il preavviso avevo pensato a `PASS_ALWAYS_WARN`, che però nel file è segnato come non supportato. L'ordine conta perché `login.defs` lo legge `useradd` nel momento in cui crea l'utente, e copia i valori nella sua riga di `/etc/shadow`: l'utente `remoto`, che esisteva già, è rimasto senza scadenza.
+
+Volevo creare i cinque utenti con un ciclo, senza digitare la password cinque volte con `passwd`. `useradd -p` però vuole la password già trasformata in hash, nella forma `$id$sale$hash` che ho visto nella riga di `remoto`: con la password in chiaro nel file il login non riesce mai, perché il sistema confronta l'hash di quello che digito con la stringa salvata. Ho cercato un programma con `man -k password` e ho trovato `openssl passwd`. Ho usato `-6`, cioè SHA-512, lo stesso algoritmo degli altri utenti della Rocky (`ENCRYPT_METHOD SHA512` in `login.defs`). L'hash lo calcolo dentro il ciclo, così ogni utente ha un sale diverso anche se la password è la stessa.
+
+Ho verificato in `/etc/shadow` e non in `/etc/passwd`, che ha solo una `x` al posto della password. Per tutti e cinque il campo 5 vale `90`, il 6 vale `5` e il 3, la data dell'ultimo cambio contata in giorni dal 1970, è il giorno della creazione. Poi sono entrato via ssh dal Mac come `user1` con la password. Ho controllato anche così perché `su` lanciato da root non chiede la password e quindi non dimostra che funzioni.
+
+La consegna parla anche di scadenza degli account. Ho lasciato vuoti i campi dell'inattività e della scadenza dell'account: la scadenza dell'account è una data fissa, che non si ripete e chiude l'account finché root non la sposta, e serve per esempio per un contratto a termine. Quella che si ripete ogni 90 giorni è la scadenza della password, che è già impostata.
+
+La coppia di chiavi RSA da 4096 bit l'ho generata sul Mac con `ssh-keygen -t rsa -b 4096`, senza passphrase: la privata resta sul Mac, la pubblica va sul server. Sul Mac avevo già una chiave ed25519, quindi con `ssh-copy-id` ho indicato con `-i` quale pubblica copiare nell'`authorized_keys` dell'utente. Basta una sola coppia per tutti gli utenti, perché la chiave identifica me e non l'account del server. L'ho copiata su tutti e cinque, inserendo per ognuno la password un'ultima volta, e ho verificato con un ciclo di `ssh … whoami` che entrano tutti senza password.
