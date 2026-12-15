@@ -22,7 +22,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 3 | Lettura, scrittura ed esecuzione per il proprietario | ✅ `chmod u+rwx`, diventa `-rwxr--r--` |
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
-| 6 | Esercizi di `shell_linux.pdf` | ⏳ 0/6 |
+| 6 | Esercizi di `shell_linux.pdf` | ⏳ 4/6 |
 | 7 | Esercizi di `15-soluzioni.pdf` | — |
 
 ## Implementazione
@@ -70,5 +70,74 @@ Con `id` si vede che `remoto` non è in `foobar`. Senza privilegi, il proprietar
 4. Creare un file contenente una lista col nome di 10 comandi di /bin ordinati secondo il momento dell’ultimo accesso.
 5. Creare un file contenente i nomi dei primi 7 files e gli ultimi 6 files (in ordine alfabetico) della directory /etc.
 6. Creare un file contenente una lista coi nomi di 8 files in /usr/sbin ordinati secondo il momento dell’ultima modifica.
+
+#### Esercizio 1
+
+```
+[remoto@rock-web ~]$ ls /bin | grep -E ^c | wc -l
+42
+```
+
+Primo tentativo: `ls -l /bin | grep -E ^c | wc -l`. Due problemi:
+- con `-l` ogni riga comincia con i permessi, quindi `^c` cerca la `c` dei permessi e non l'iniziale del nome;
+- su Rocky `/bin` è un collegamento simbolico a `usr/bin` (usrmerge). Con `-l`, `ls` mostra il collegamento stesso, `/bin -> usr/bin`, e non il contenuto. Senza `-l` lo segue.
+
+Il conteggio è giusto perché in una pipe `ls` stampa un nome per riga.
+
+#### Esercizio 2
+
+```
+[remoto@rock-web ~]$ ls /etc/ | head -7 > file.txt
+[remoto@rock-web ~]$ cat file.txt
+adjtime
+aliases
+alternatives
+anacrontab
+audit
+authselect
+bash_completion.d
+```
+
+«I primi 7» dipendono dal locale. Avevo previsto la stessa lista con `LC_ALL=C`, ma lì le maiuscole vengono prima:
+
+```
+[remoto@rock-web ~]$ LC_ALL=C ls /etc/ | head -7
+DIR_COLORS
+DIR_COLORS.lightbgcolor
+GREP_COLORS
+NetworkManager
+X11
+adjtime
+aliases
+```
+
+#### Esercizio 3
+
+```
+ls -a | grep string | wc -l
+```
+
+Primo tentativo: `ls | grep string | wc -l`. Provato in `~/prova3` con `string.txt`, `mystring`, `nostr` e `.string_nascosto`, dava 2, perché senza `-a` `ls` salta i nomi che cominciano con il punto. Con `-a` dà 3. `-a` mostra anche `.` e `..`, che qui non danno fastidio; `-A` li esclude.
+
+#### Esercizio 4
+
+```
+[remoto@rock-web prova3]$ ls -u /bin | head -10 > file.txt
+[remoto@rock-web prova3]$ cat file.txt
+stat
+vi
+less
+captoinfo
+infotocap
+reset
+scsi-rescan
+ex
+rvi
+rview
+```
+
+Le date di un file sono quattro: `atime` (accesso), `mtime` (modifica del contenuto), `ctime` (cambiamento dell'inode, non la creazione) e `btime` (nascita, con `statx()`). Avevo messo nell'elenco anche `utime`, che non è una data ma una vecchia system call. Con GNU `ls`, `-u` da solo ordina per `atime`; con `-l` serve aggiungere `-t`.
+
+Esperimento: `cat /usr/bin/less > /dev/null` non ha portato `less` in cima. Avevo previsto di sì. La `/` è montata `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime` o `ctime`, oppure di più di 24 ore. Approfondimento: [[../../../studio/03-storage/inode|Inode]], sezione sulle date.
 
 ## Resoconto

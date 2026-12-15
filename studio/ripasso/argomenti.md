@@ -698,3 +698,18 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`)
 - **Forme usate:** —
+### L'ordine alfabetico di `ls` e `sort` dipende dal locale (`LC_COLLATE`): in `C` le maiuscole vengono prima
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 2 di `shell_linux.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto che `LC_ALL=C ls /etc | head -7` desse la stessa lista; dall'output ha visto le maiuscole in testa)
+- **Forme usate:** —
+### `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime`/`ctime` o di 24 ore
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 7 (previsto che `cat /usr/bin/less` portasse `less` in cima a `ls -u`; visto `relatime` in `findmnt /`, risposta chiesta)
+- **Forme usate:** —
+### Le date di un file: `atime`, `mtime`, `ctime` (cambio dell'inode), `btime`; `utime` è una system call
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (elencato `utime` tra le date; con `stat` l'ha escluso; `ctime` giusto)
+- **Forme usate:** —

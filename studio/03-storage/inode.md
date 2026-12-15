@@ -75,6 +75,24 @@ MAPPA DEI BLOCCHI FISICI (dove stanno i dati sul disco):
 
 L'inode contiene solo le proprietà del file, cioè chi lo possiede, quando è stato modificato e i permessi di sicurezza, oltre all'elenco esatto dei blocchi fisici di memoria in cui sono sparsi i pezzi del file.
 
+## Le quattro date e `relatime`
+
+| Data | Nome | Quando cambia |
+|---|---|---|
+| `atime` | *access time* | lettura del contenuto |
+| `mtime` | *modification time* | scrittura del contenuto |
+| `ctime` | *change time* | qualsiasi cambio dell'inode: permessi, proprietario, link, e anche il contenuto. **Non** è la data di creazione |
+| `btime` | *birth time* | mai: la nascita del file. Si legge con `statx()` (2017), e non tutti i filesystem la hanno |
+
+`utime` invece non è una data: è la vecchia system call che le cambia, oggi sostituita da `utimensat()` (la usa `touch`).
+
+Aggiornare l'`atime` a ogni lettura vorrebbe dire una scrittura su disco per ogni lettura. Per questo il kernel offre tre opzioni di mount:
+- `strictatime`: aggiorna sempre, come vuole POSIX;
+- `noatime`: non aggiorna mai, ma rompe i programmi che confrontano `atime` e `mtime` (ad esempio `mutt`, per capire se c'è posta nuova);
+- `relatime` (*relative atime*), il default da Linux 2.6.30 (2009): aggiorna solo se l'`atime` è più vecchio di `mtime` o `ctime`, oppure di più di 24 ore.
+
+Si vede con `findmnt /` nella colonna `OPTIONS`. Nel [[../../esercizi/track-1/7/README|track 1, step 7]], `cat /usr/bin/less` non ha portato `less` in cima a `ls -u`, perché era già stato letto poco prima.
+
 ## Come si collega la tabella degli inode ai file?
 
 I file hanno ognuno il proprio inode, che non dipende dal nome del file o dalla sua posizione. È un identificativo numerico.
