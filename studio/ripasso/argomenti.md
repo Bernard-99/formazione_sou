@@ -675,3 +675,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusto che `remoto`, già esistente, non riceve le scadenze; letti `PASS_MIN_DAYS` e `PASS_MAX_DAYS` come un intervallo da scegliere alla creazione; proposto `PASS_ALWAYS_WARN` per il preavviso, che non è supportato ed è un sì/no; poi `PASS_MAX_DAYS 90` e `PASS_WARN_AGE 5`)
 - **Forme usate:** —
+
+### `useradd -p` vuole l'hash (`$id$sale$hash`), non la password in chiaro; i campi di `/etc/shadow`
+- **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (piano senza password, scoperto con «con quale password entra?»; letto *encrypted* nel man e previsto da solo che in chiaro non si entra; `openssl-passwd` come comando invece di `openssl passwd`, risolto dalla SYNOPSIS; `-5` SHA-256 invece di `-6`; verifica proposta in `/etc/passwd`, poi trovati da solo 90 e 5 nei campi 5 e 6 di `shadow`; ssh sulla 2230 di Vagrant invece della 2225)
+- **Forme usate:** —

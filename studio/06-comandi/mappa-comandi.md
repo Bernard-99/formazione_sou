@@ -17,6 +17,7 @@ I comandi d'uso quotidiano, raggruppati per scopo. Il percorso didattico complet
 - [[hashsum|Hash e checksum]] — `md5sum`, `sha256sum`, verifica di integrità
 - [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi di rete
 - [[ss-porte|Leggere ss]] — porte in ascolto e indirizzi
+- [[password-shadow|Password e scadenze]] — `login.defs`, i campi di `shadow`, `useradd -p` con `openssl passwd`
 - [[ssh|Come funziona SSH]] — client, server, nome utente e password
 
 ---

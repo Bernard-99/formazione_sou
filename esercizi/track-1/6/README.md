@@ -18,8 +18,8 @@ Riuscire ad autenticasi tramite chiavi ssh sul server
 |---|---|---|
 | 1 | Scelta della VM | ✅ `rock_clone`, il server con Apache |
 | 2 | Scadenze in `/etc/login.defs` (90 giorni, preavviso 5) | ✅ `PASS_MAX_DAYS 90`, `PASS_WARN_AGE 5` |
-| 3 | Cinque utenti da riga di comando, stessa password | ⏳ |
-| 4 | Coppia di chiavi RSA con `ssh-keygen` | — |
+| 3 | Cinque utenti da riga di comando, stessa password | ✅ `user1`-`user5`, hash SHA-512, 90/5 in `shadow`, login via ssh |
+| 4 | Coppia di chiavi RSA con `ssh-keygen` | ⏳ |
 | 5 | Accesso al server con le chiavi | — |
 
 ## Implementazione
@@ -41,5 +41,27 @@ Modificato con `sudo vi /etc/login.defs`, prima di creare qualsiasi utente:
 - `PASS_MIN_DAYS` lasciato a `0`: la consegna non lo chiede.
 
 `login.defs` lo legge `useradd` alla creazione e copia i valori nella riga dell'utente in `/etc/shadow`. Gli utenti già esistenti (`remoto`) non cambiano: per questo va fatto prima.
+
+### Cinque utenti con la stessa password
+
+Senza `passwd` interattivo: `useradd -p` vuole l'hash, non la password in chiaro, quindi l'hash si genera prima con `openssl passwd -6` (SHA-512, lo stesso `$6$` di `remoto`).
+
+```
+for i in {1..5}; do ash=$(openssl passwd -6 1234); useradd -p "$ash" user${i}; done
+```
+
+(lanciato con i privilegi di root). L'hash è calcolato dentro il ciclo: un sale diverso per ogni utente.
+
+Verifica in `/etc/shadow`:
+
+```
+user1:$6$kN2sQe4v…:20802:0:90:5:::
+```
+
+Campo 3 `20802` = 2026-12-15 (ultimo cambio), 4 `0`, 5 `90`, 6 `5`: le regole di `login.defs` sono arrivate. Campi 7 e 8 (inattività e scadenza dell'account) vuoti.
+
+Prova: `ssh -p 2225 user1@127.0.0.1` dal Mac, entrato con la password.
+
+Approfondimento: [[password-shadow|Password e scadenze]].
 
 ## Resoconto
