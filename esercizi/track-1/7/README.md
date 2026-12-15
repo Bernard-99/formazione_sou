@@ -22,8 +22,8 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 3 | Lettura, scrittura ed esecuzione per il proprietario | ✅ `chmod u+rwx`, diventa `-rwxr--r--` |
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
-| 6 | Esercizi di `shell_linux.pdf` | ⏳ 4/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | — |
+| 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ manca il PDF |
 
 ## Implementazione
 
@@ -139,5 +139,57 @@ rview
 Le date di un file sono quattro: `atime` (accesso), `mtime` (modifica del contenuto), `ctime` (cambiamento dell'inode, non la creazione) e `btime` (nascita, con `statx()`). Avevo messo nell'elenco anche `utime`, che non è una data ma una vecchia system call. Con GNU `ls`, `-u` da solo ordina per `atime`; con `-l` serve aggiungere `-t`.
 
 Esperimento: `cat /usr/bin/less > /dev/null` non ha portato `less` in cima. Avevo previsto di sì. La `/` è montata `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime` o `ctime`, oppure di più di 24 ore. Approfondimento: [[../../../studio/03-storage/inode|Inode]], sezione sulle date.
+
+#### Esercizio 5
+
+```
+[remoto@rock-web prova3]$ a=$(ls /etc); head -7 <<< "$a" >file.txt; tail -6 <<< "$a" >>file.txt
+[remoto@rock-web prova3]$ cat file.txt
+adjtime
+aliases
+alternatives
+anacrontab
+audit
+authselect
+bash_completion.d
+X11
+xattr.conf
+xdg
+yum
+yum.conf
+yum.repos.d
+```
+
+Tentativi:
+- `head -7 "$a"`: `head` prende la lista come **nome** di un file da aprire;
+- `head -7 < "$a"`: anche `<` vuole il nome di un file;
+- `head -7 <<< "$a"`: la here-string passa il **testo** come standard input.
+
+`X11` tra gli ultimi conferma l'ordinamento del locale visto nell'esercizio 2.
+
+#### Esercizio 6
+
+```
+[remoto@rock-web prova3]$ ls -t /usr/sbin | head -8 > file.txt
+[remoto@rock-web prova3]$ cat file.txt
+arptables
+arptables-restore
+arptables-save
+ebtables
+ebtables-restore
+ebtables-save
+ip6tables
+ip6tables-restore
+```
+
+`-t` ordina per `mtime`. Avevo previsto in cima i file aggiornati dall'ultimo `dnf update`. In cima ci sono invece collegamenti simbolici verso `/etc/alternatives`, creati il 14 dicembre alle 15:57 durante un'installazione. I file veri hanno l'`mtime` della compilazione, non dell'installazione, perché `rpm` conserva le date del pacchetto:
+
+```
+[remoto@rock-web prova3]$ ls -l /usr/sbin/sshd
+-rwxr-xr-x. 1 root root 416696 May 20  2026 /usr/sbin/sshd
+[remoto@rock-web prova3]$ rpm -qi openssh-server | grep -E 'Build Date|Install Date'
+Install Date: Mon 14 Dec 2026 03:58:34 PM CET
+Build Date  : Wed 20 May 2026 02:47:47 AM CEST
+```
 
 ## Resoconto

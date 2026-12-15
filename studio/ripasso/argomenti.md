@@ -713,3 +713,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (elencato `utime` tra le date; con `stat` l'ha escluso; `ctime` giusto)
 - **Forme usate:** —
+### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (`head -7 "$a"`, poi `head -7 < "$a"` con `a=$(ls /etc)`; con la previsione su `printf 'uno\ndue\n'` è arrivato a `<<<`)
+- **Forme usate:** —
