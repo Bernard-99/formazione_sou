@@ -1,0 +1,45 @@
+# Track 1, step 6: scadenza delle password, utenti, chiavi ssh
+
+Assegnato da: … il AAAA-MM-GG. Consegna: AAAA-MM-GG.
+
+## Consegna
+
+Scegliere una delle VM installate nello step 5 ed eseguire i seguenti step
+
+Impostare le scadenze delle password e degli account utilizzando il file /etc/login.defs prima di aggiungere qualsiasi account utente.
+Utilizzare i seguenti requisiti per le password: Le password devono scadere dopo 90 giorni, con un periodo di preavviso di cinque giorni
+Utilizzate la riga di comando per creare cinque account utente da utilizzare nelle attività successive. Con questi account si sperimenteranno i permessi e la proprietà. Assegnate a ogni utente un nome unico, ma impostateli tutti con la stessa password (per una maggiore sicurezza).
+Creare coppia di chiavi RSA tramite ssh-keygen
+Riuscire ad autenticasi tramite chiavi ssh sul server
+
+## Stato
+
+| # | Punto | Stato |
+|---|---|---|
+| 1 | Scelta della VM | ✅ `rock_clone`, il server con Apache |
+| 2 | Scadenze in `/etc/login.defs` (90 giorni, preavviso 5) | ✅ `PASS_MAX_DAYS 90`, `PASS_WARN_AGE 5` |
+| 3 | Cinque utenti da riga di comando, stessa password | ⏳ |
+| 4 | Coppia di chiavi RSA con `ssh-keygen` | — |
+| 5 | Accesso al server con le chiavi | — |
+
+## Implementazione
+
+VM: `rock_clone` (Rocky Linux 9), `ssh -p 2225 remoto@127.0.0.1`. È il server dello step 5, quello con Apache.
+
+### Scadenze in `/etc/login.defs`
+
+Modificato con `sudo vi /etc/login.defs`, prima di creare qualsiasi utente:
+
+```
+131:PASS_MAX_DAYS       90
+132:PASS_MIN_DAYS       0
+133:PASS_WARN_AGE       5
+```
+
+- `PASS_MAX_DAYS` da `99999` (circa 273 anni, cioè mai) a `90`: giorni di validità della password dall'ultimo cambio.
+- `PASS_WARN_AGE` da `7` a `5`: giorni di preavviso prima della scadenza.
+- `PASS_MIN_DAYS` lasciato a `0`: la consegna non lo chiede.
+
+`login.defs` lo legge `useradd` alla creazione e copia i valori nella riga dell'utente in `/etc/shadow`. Gli utenti già esistenti (`remoto`) non cambiano: per questo va fatto prima.
+
+## Resoconto

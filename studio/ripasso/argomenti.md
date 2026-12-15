@@ -669,3 +669,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 («non ho idea di come funziona un firewall»; proposto `--new-zone`; poi comando giusto e previsto da solo che senza `--reload` non vale subito)
 - **Forme usate:** —
+
+### `/etc/login.defs`: default copiati da `useradd` in `/etc/shadow` alla creazione, non a ogni login
+- **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusto che `remoto`, già esistente, non riceve le scadenze; letti `PASS_MIN_DAYS` e `PASS_MAX_DAYS` come un intervallo da scegliere alla creazione; proposto `PASS_ALWAYS_WARN` per il preavviso, che non è supportato ed è un sì/no; poi `PASS_MAX_DAYS 90` e `PASS_WARN_AGE 5`)
+- **Forme usate:** —
