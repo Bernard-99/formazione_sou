@@ -7,6 +7,9 @@
 *.img
 VirtualBox VMs/
 
+# Vagrant
+.vagrant/
+
 # macOS
 .DS_Store
 

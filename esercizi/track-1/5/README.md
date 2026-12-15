@@ -21,7 +21,7 @@ sulla seconda VM avere la possibilità di chiamare Apache Webserver tramite il c
 | # | Punto | Stato |
 |---|---|---|
 | 1 | VirtualBox (il Mac è `x86_64`, Fusion non serve) | ✅ |
-| 2 | Vagrant | — |
+| 2 | Vagrant | ✅ box `bento/rockylinux-9` su VirtualBox, ssh sulla 2230, rifatta da zero con `destroy` e `up` |
 | 3 | Docker | ✅ client da MacPorts, daemon nella VM di Colima; `hello-world` uscito con 0 |
 | 4 | Rocky Linux 9 da ISO, senza desktop | ✅ reinstallata il 2026-12-14, *Minimal Install*, `multi-user.target` |
 | 5 | Debian da ISO, senza desktop | ✅ reinstallata il 2026-12-14, nessun pacchetto desktop, `multi-user.target` |
@@ -145,10 +145,19 @@ Dopo un riavvio la Debian ha di nuovo `192.168.77.4` ✅. Inoltri invariati: `ro
 5. `docker ps` vuoto, `docker ps -a`: `Exited (0)`, codice di uscita di `/hello`; nome generato `determined_solomon`. Un container vive quanto il suo processo principale.
 6. Avvio automatico: no. Colima non porta un `.plist` di launchd (`port contents colima`); si avvia a mano con `colima start` e si ferma con `colima stop`, così la VM non consuma risorse quando Docker non serve.
 
+### Vagrant
+
+1. Vagrant 2.4.9 era già installato (`.pkg` di HashiCorp in `/opt/vagrant`), mai usato: nessuna box, nessun ambiente.
+2. Vagrantfile in [`vagrant/`](vagrant/Vagrantfile), accanto al resto dell'esercizio. Box `bento/rockylinux-9` (Chef, provider `virtualbox`, `amd64`), generato con `vagrant init --minimal bento/rockylinux-9`: senza il nome della box sarebbe uscito `config.vm.box = "base"`, che non esiste.
+3. `init` scrive solo il file. `vagrant up`: scarica la box una volta in `~/.vagrant.d/boxes`, la importa in VirtualBox, inoltra `22 => 2222`, entra con la *insecure key* e la sostituisce con una coppia nuova, monta la cartella del Vagrantfile in `/vagrant`.
+4. `vagrant ssh` → utente `vagrant`, Rocky Linux 9.6; in `/vagrant` ci sono `Vagrantfile` e `.vagrant`.
+5. `.vagrant/` nel `.gitignore`: contiene `private_key` e l'`id` della VM nel VirtualBox locale. Su git va la descrizione dell'ambiente, non lo stato.
+6. `vagrant destroy` e `vagrant up`: VM nuova dallo stesso Vagrantfile, senza riscaricare la box, con la chiave sostituita di nuovo.
+7. Porta ssh fissa per non scontrarsi con la VM della palestra (2222): `config.vm.network "forwarded_port", guest: 22, host: 2230, id: "ssh", auto_correct: true`. Lo stesso `id` sostituisce l'inoltro predefinito; `auto_correct` sceglie un'altra porta se la 2230 è occupata al momento di `up`. Applicato con `vagrant reload` (`halt` più `up`, la VM resta la stessa) → `22 => 2230`, `vagrant ssh` funziona.
+
 ## Da fare
 
-1. Vagrant: installarlo e provarlo.
-2. Resoconto (lo scrivo io).
+1. Resoconto (lo scrivo io).
 
 ## Resoconto
 

@@ -658,6 +658,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse)
 - **Forme usate:** —
 
+### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete)
+- **Forme usate:** —
+
 ### firewalld: zone, servizi, runtime e permanent (`--permanent` più `--reload`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
 - **Livello:** 0 · **Prossima:** 2026-12-22
