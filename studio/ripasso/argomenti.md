@@ -681,3 +681,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (piano senza password, scoperto con «con quale password entra?»; letto *encrypted* nel man e previsto da solo che in chiaro non si entra; `openssl-passwd` come comando invece di `openssl passwd`, risolto dalla SYNOPSIS; `-5` SHA-256 invece di `-6`; verifica proposta in `/etc/passwd`, poi trovati da solo 90 e 5 nei campi 5 e 6 di `shadow`; ssh sulla 2230 di Vagrant invece della 2225)
 - **Forme usate:** —
+
+### Scadenza della password (si ripete, campo 5) contro scadenza dell'account (data assoluta, campo 8)
+- **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (previsto da solo che il default non arriva agli utenti esistenti e proposto `usermod`; voleva un account che «scade ogni 90 giorni»: la data di `-e` non si ripete e chiude l'account finché root non la sposta)
+- **Forme usate:** —
+
+### Una coppia di chiavi ssh identifica la persona, non l'utente del server: la stessa pubblica in più `authorized_keys`
+- **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusti coppia sul Mac, pubblica sulla Rocky, `authorized_keys`, `ssh-copy-id -i`; chiesto se rifare `ssh-keygen` per ogni utente)
+- **Forme usate:** —

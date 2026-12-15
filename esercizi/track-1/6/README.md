@@ -20,7 +20,7 @@ Riuscire ad autenticasi tramite chiavi ssh sul server
 | 2 | Scadenze in `/etc/login.defs` (90 giorni, preavviso 5) | ✅ `PASS_MAX_DAYS 90`, `PASS_WARN_AGE 5` |
 | 3 | Cinque utenti da riga di comando, stessa password | ✅ `user1`-`user5`, hash SHA-512, 90/5 in `shadow`, login via ssh |
 | 4 | Coppia di chiavi RSA con `ssh-keygen` | ✅ RSA 4096 sul Mac, `~/.ssh/id_rsa`, senza passphrase |
-| 5 | Accesso al server con le chiavi | ⏳ |
+| 5 | Accesso al server con le chiavi | ✅ `user1`-`user5` entrano dal Mac senza password |
 
 ## Implementazione
 
@@ -75,6 +75,29 @@ ssh-keygen -t rsa -b 4096
 - `~/.ssh/id_rsa` (privata, `600`) e `~/.ssh/id_rsa.pub` (pubblica, `644`); il nome di default era libero, sul Mac c'era solo `id_ed25519`.
 - Fingerprint `SHA256:eWKhAQQbxnCUN7fE/VhA4aUUBp/pdXJ63pJ9pOsyQF0`, 4096 bit.
 - Senza passphrase: chi copia `id_rsa` può usarla.
+
+### Accesso con la chiave
+
+La pubblica nell'`authorized_keys` di ogni utente, dal Mac (una password per utente, l'ultima volta):
+
+```
+ssh-copy-id -i ~/.ssh/id_rsa.pub -p 2225 user1@127.0.0.1
+for i in {2..5}; do ssh-copy-id -i ~/.ssh/id_rsa.pub -p 2225 user${i}@127.0.0.1; done
+```
+
+`-i` sceglie la chiave: sul Mac ci sono anche `id_ed25519` e un default avrebbe potuto copiare quella. Basta una coppia: identifica me, e la stessa pubblica sta nell'`authorized_keys` di tutti e cinque.
+
+Prova: `ssh -p 2225 user1@127.0.0.1` entra senza chiedere la password. Per gli altri:
+
+```
+$ for i in {2..5}; do ssh -p 2225 user${i}@127.0.0.1 whoami; done
+user2
+user3
+user4
+user5
+```
+
+Approfondimento: [[ssh|Come funziona SSH]].
 
 Approfondimento: [[password-shadow|Password e scadenze]].
 
