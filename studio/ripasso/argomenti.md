@@ -693,3 +693,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusti coppia sul Mac, pubblica sulla Rocky, `authorized_keys`, `ssh-copy-id -i`; chiesto se rifare `ssh-keygen` per ogni utente)
 - **Forme usate:** —
+### `chgrp` senza root: il proprietario può dare il file solo a un gruppo di cui fa parte
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`)
+- **Forme usate:** —
