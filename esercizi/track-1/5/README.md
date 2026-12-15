@@ -22,7 +22,7 @@ sulla seconda VM avere la possibilità di chiamare Apache Webserver tramite il c
 |---|---|---|
 | 1 | VirtualBox (il Mac è `x86_64`, Fusion non serve) | ✅ |
 | 2 | Vagrant | — |
-| 3 | Docker | ⏳ installato con MacPorts, mai usato |
+| 3 | Docker | ✅ client da MacPorts, daemon nella VM di Colima; `hello-world` uscito con 0 |
 | 4 | Rocky Linux 9 da ISO, senza desktop | ✅ reinstallata il 2026-12-14, *Minimal Install*, `multi-user.target` |
 | 5 | Debian da ISO, senza desktop | ✅ reinstallata il 2026-12-14, nessun pacchetto desktop, `multi-user.target` |
 | 6 | Partizioni custom (almeno 2 oltre `/`) | ✅ verificate con `lsblk -f` su tutte e due |
@@ -136,11 +136,19 @@ Dopo un riavvio la Debian ha di nuovo `192.168.77.4` ✅. Inoltri invariati: `ro
 9. `curl -v 192.168.77.3` dalla Debian → `HTTP/1.1 200 OK`, «Hello DevOpsTribe!» ✅
 10. Prova dopo il riavvio della Rocky: `uptime` sulla Rocky alle 12:49:15 dice `up 0 min`, il `curl` dalla Debian ha `Date: 11:49:22 GMT` (12:49:22 in Italia) e risponde ancora ✅. `enable` e `--permanent` reggono il riavvio.
 
+### Docker con Colima
+
+1. `docker version`: c'è solo il `Client` (`darwin/amd64`, context `default`); il daemon manca, `/var/run/docker.sock` non esiste. Sul Mac `dockerd` non gira: i container usano namespaces e cgroups del kernel Linux.
+2. Colima (*Containers on Lima*) era già installato con MacPorts (0.10.3) ma mai avviato: `port install` non ha fatto nulla, e installato non vuol dire avviato.
+3. `colima start`: scarica l'immagine, crea la VM Linux, ci avvia `dockerd` e crea il context `colima`. Ora `docker version` mostra anche `Server` (`linux/amd64`, API negoziata a 1.54) e la catena `dockerd` → `containerd` → `runc`.
+4. `docker run hello-world`: immagine non trovata in locale, *pull* da Docker Hub (`library/` = immagini ufficiali, layer, digest `sha256`), container creato, messaggio stampato ✅
+5. `docker ps` vuoto, `docker ps -a`: `Exited (0)`, codice di uscita di `/hello`; nome generato `determined_solomon`. Un container vive quanto il suo processo principale.
+6. Avvio automatico: no. Colima non porta un `.plist` di launchd (`port contents colima`); si avvia a mano con `colima start` e si ferma con `colima stop`, così la VM non consuma risorse quando Docker non serve.
+
 ## Da fare
 
 1. Vagrant: installarlo e provarlo.
-2. Docker: almeno un container di prova.
-3. Resoconto (lo scrivo io).
+2. Resoconto (lo scrivo io).
 
 ## Resoconto
 

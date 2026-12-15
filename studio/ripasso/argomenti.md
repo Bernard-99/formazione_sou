@@ -655,7 +655,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### systemd: `start` agisce adesso (`Active:`), `enable` all'avvio (`Loaded:`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
 - **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`)
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse)
 - **Forme usate:** —
 
 ### firewalld: zone, servizi, runtime e permanent (`--permanent` più `--reload`)
