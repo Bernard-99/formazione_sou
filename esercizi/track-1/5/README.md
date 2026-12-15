@@ -27,8 +27,8 @@ sulla seconda VM avere la possibilità di chiamare Apache Webserver tramite il c
 | 5 | Debian da ISO, senza desktop | ✅ reinstallata il 2026-12-14, nessun pacchetto desktop, `multi-user.target` |
 | 6 | Partizioni custom (almeno 2 oltre `/`) | ✅ verificate con `lsblk -f` su tutte e due |
 | 7 | Ping fra le VM | ✅ `.3` ↔ `.4`, 0% di perdita nei due sensi |
-| 8 | Apache sulla Rocky | — |
-| 9 | `curl` dalla Debian, «Hello DevOpsTribe!» | — |
+| 8 | Apache sulla Rocky | ✅ `httpd` abilitato e attivo, in ascolto su `*:80`, risponde in loopback con «Hello DevOpsTribe!» |
+| 9 | `curl` dalla Debian, «Hello DevOpsTribe!» | ✅ `200 OK` dopo aver aperto `http` su firewalld |
 
 ## Implementazione
 
@@ -113,12 +113,33 @@ VBoxManage natnetwork start --netname labnet
 
 Dopo un riavvio la Debian ha di nuovo `192.168.77.4` ✅. Inoltri invariati: `rock-ssh` 2225 → `.3`, `deb-ssh` 2226 → `.4`.
 
+### Apache sulla Rocky
+
+1. `httpd` installato con `dnf` (su Rocky il pacchetto di Apache si chiama così; su Debian `apache2`).
+2. `systemctl start httpd` lo avvia adesso, `systemctl enable httpd` lo fa partire all'avvio (collegamento in `multi-user.target.wants/`): sono due cose diverse, `status` le mostra nelle righe `Active:` e `Loaded:`.
+3. `ss -tln`: `LISTEN 0 511 *:80`, tutti gli indirizzi IPv4 e IPv6.
+4. Pagina in `/var/www/html/index.html` (la DocumentRoot, sul volume `rl-www`), creata lì dentro perché prenda l'etichetta SELinux giusta.
+5. Prova in loopback: `nc -p 80` è sbagliato (`-p` è la porta sorgente, il `bind` fallisce); `nc 127.0.0.1 80` si collega ma Apache aspetta una richiesta HTTP. `curl -v 127.0.0.1` → `200 OK`, `Content-Length: 19` (18 caratteri più l'a capo di `echo`). La prova in loopback non vede il firewall.
+
+### `curl` dalla Debian e il firewall della Rocky
+
+6. `curl` sulla Debian c'è già.
+7. Prima del firewall: `curl -v 192.168.77.3` → «Nessun instradamento per l'host». È firewalld della Rocky che rifiuta (*REJECT*, ICMP *admin prohibited*). Per confronto, `curl` verso la Debian stessa (`.4`, nessuno sulla 80) → «Connessione rifiutata», `RST` del kernel.
+8. `firewall-cmd --list-all`: zona `public` (`target: default`, cioè *REJECT*), interfaccia `enp0s3`, servizi `cockpit dhcpv6-client ssh`. Aggiunto il servizio invece di cambiare il target (tutto chiuso, si apre solo ciò che serve):
+
+   ```bash
+   sudo firewall-cmd --permanent --zone=public --add-service=http
+   sudo firewall-cmd --reload
+   ```
+
+   `--permanent` scrive su disco, `--reload` lo rende attivo adesso.
+9. `curl -v 192.168.77.3` dalla Debian → `HTTP/1.1 200 OK`, «Hello DevOpsTribe!» ✅
+
 ## Da fare
 
-1. Apache sulla Rocky, `curl` dalla Debian con «Hello DevOpsTribe!».
-2. Vagrant: installarlo e provarlo.
-3. Docker: almeno un container di prova.
-4. Resoconto (lo scrivo io).
+1. Vagrant: installarlo e provarlo.
+2. Docker: almeno un container di prova.
+3. Resoconto (lo scrivo io).
 
 ## Resoconto
 

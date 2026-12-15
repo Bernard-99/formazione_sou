@@ -516,8 +516,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `ss -tln`: i socket TCP in ascolto, visti dal kernel della macchina stessa
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-09 ❌ lezione («non so cosa faccia `ss -tln`») · 2026-12-10 ❌ quotidiano (`l` letto come *local*)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa faccia `ss -tln`») · 2026-12-10 ❌ quotidiano (`l` letto come *local*) · 2026-12-15 ❌ esercizio track 1 step 5 («non so come si legge»: Recv-Q e Send-Q in `LISTEN`, `*:80` dual-stack)
 - **Forme usate:** crocette, il significato di `-t`, `-l`, `-n` (2026-12-10)
 
 ### Port scanner e superficie d'attacco: perché un target con pochi servizi
@@ -558,8 +558,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Due `nc`: *traditional* vuole `-l -p PORTA`, senza porta il kernel ne sceglie una effimera
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D6
-- **Livello:** 1 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano · 2026-12-15 ❌ esercizio track 1 step 5 (`nc -p 80 127.0.0.1` per raggiungere la 80: `-p` è la porta sorgente, il `bind` fallisce; la destinazione va dopo l'host)
 - **Forme usate:** crocette, perché `nc -l 5300` ascolta sulla 43147 (2026-12-11)
 
 ### La «feature apposita» di `nc`: `-z` con un intervallo di porte (OpenBSD); `ncat` non fa scansioni
@@ -588,8 +588,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
 - **Fonte:** [[laboratorio-port-scanner]] extra firewall
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio»)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio») · 2026-12-15 ◐ esercizio track 1 step 5 («Connessione rifiutata» e «Nessun instradamento» creduti errori di `curl` e di HTTP; con l'indizio «nessuna riga `>`» arrivato a `RST` del kernel e ICMP del firewall)
 - **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
@@ -651,3 +651,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ quotidiano (prima «l'estesa serve per partizioni più grandi» e «numeri assegnati a caso dal kernel»; arrivato con i 64 byte della tabella)
 - **Forme usate:** aperta, perché la swap della Debian è `sda5` e a cosa serve l'estesa (2026-12-15)
+
+### systemd: `start` agisce adesso (`Active:`), `enable` all'avvio (`Loaded:`)
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`)
+- **Forme usate:** —
+
+### firewalld: zone, servizi, runtime e permanent (`--permanent` più `--reload`)
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 («non ho idea di come funziona un firewall»; proposto `--new-zone`; poi comando giusto e previsto da solo che senza `--reload` non vale subito)
+- **Forme usate:** —
