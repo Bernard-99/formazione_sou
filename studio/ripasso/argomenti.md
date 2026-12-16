@@ -730,6 +730,26 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-17
 - **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`touch -t 197001010000` sembrava giusto con `ls -l`; con `stat -c %X` visto `-3600`, arrivato al fuso da solo; `ctime` all'ora attuale previsto giusto)
 - **Forme usate:** —
+### `rm` chiede conferma solo per un file non scrivibile (con stdin su terminale); `-f` la toglie e tace sui file assenti
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`rm -f` giusto; alla domanda su quando `rm` chiede conferma ha risposto `sudo rm -f`; con `man rm` arrivato al file senza permesso di scrittura)
+- **Forme usate:** —
+### `cp -a` = `-dR --preserve=all`: `-d` copia il link simbolico invece di seguirlo (*no dereference*)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (detto che `-a` «non permette link simbolici», due volte; con la previsione su `cp lnk c1` e `cp -d lnk c2` arrivato a «copia il link stesso»; `--preserve` senza argomento confuso con `all`, poi trovati `context,links,xattr`)
+- **Forme usate:** —
+### `strace [opzioni] comando [argomenti]`: il programma da tracciare va nello stesso comando, dopo `strace`
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 6 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `mkfs.ext4 disco.img; strace`; con la SYNOPSIS di `man strace` e il `command [args]` indicato arrivato a `strace -o mkfs.trace mkfs.ext4 disco.img`)
+- **Forme usate:** —
+### Un processo termina con la system call `exit_group` (tutti i thread), che non ritorna (`= ?`)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 6 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 («non lo so» sull'ultima chiamata di `mkfs`; dal codice di uscita `$?` arrivato a `exit`; il nome vero `exit_group` visto nell'output di `tac`)
+- **Forme usate:** —
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22

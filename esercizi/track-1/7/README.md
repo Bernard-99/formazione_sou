@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 4/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 6/15 |
 
 ## Implementazione
 
@@ -309,5 +309,46 @@ $ rm -f prova
 $ ls -l prova
 ls: cannot access 'prova': No such file or directory
 ```
+
+#### Esercizio 5
+
+`-a` sta per `--archive` ed equivale a `-dR --preserve=all`. In più rispetto a `--preserve=all` aggiunge:
+
+- `-R`: la copia ricorsiva;
+- `-d` (`--no-dereference --preserve=links`): un link simbolico nella sorgente viene copiato come link, invece di seguirlo e copiare il file a cui punta.
+
+Avevo detto che `-a` «non permette» link simbolici nella sorgente. Mi ha corretto la previsione su questo caso:
+
+```
+echo ciao > orig
+ln -s orig lnk
+cp lnk c1      # c1: file normale con dentro ciao
+cp -d lnk c2   # c2: link simbolico verso orig
+ls -l c1 c2
+```
+
+`--preserve` senza argomento conserva `mode,ownership,timestamps`; `all` aggiunge `context` (etichetta SELinux), `links` (gli hard link restano tali nella copia) e `xattr` (attributi estesi).
+
+#### Esercizio 6
+
+`tac`, cioè `cat` al contrario. Il file `mkfs.trace` non c'era: è l'output di `strace` (*system call trace*) lanciato su `mkfs`. L'ho creato su un file immagine, perché `mkfs` su un dispositivo vero cancella il file system:
+
+```
+[remoto@rock-web ~]$ dd if=/dev/zero of=disco.img bs=1M count=50
+[remoto@rock-web ~]$ strace -o mkfs.trace mkfs.ext4 disco.img
+mke2fs 1.46.5 (30-Dec-2021)
+...
+Writing superblocks and filesystem accounting information: done
+[remoto@rock-web ~]$ tac mkfs.trace | head -5
++++ exited with 0 +++
+exit_group(0)                           = ?
+write(1, "done\n\n", 6)                 = 6
+close(3)                                = 0
+fsync(3)                                = 0
+```
+
+- Primo tentativo: `mkfs.ext4 disco.img; strace`. Il `;` lancia due comandi separati, e `strace` da solo non ha niente da tracciare. Nella SYNOPSIS il programma va dopo `strace`, come `command [args]`.
+- `sudo` non serve: `disco.img` è mio e scrivibile. `/dev/sda1` è `root:disk`, `brw-rw----`.
+- Avevo previsto `exit` come ultima chiamata: è `exit_group`, che chiude tutti i thread del processo e non ritorna (`= ?`). `+++ exited with 0 +++` è una riga di `strace`, non una system call.
 
 ## Resoconto
