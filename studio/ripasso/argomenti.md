@@ -238,9 +238,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Un comando senza controllo: l'errore emerge più avanti, con il messaggio sbagliato
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ◐ quotidiano
-- **Forme usate:** aperta, `cp` di `estrai.sh` con il disco che si riempie a metà (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-04 ◐ quotidiano · 2026-12-16 ✅ quotidiano
+- **Forme usate:** aperta, `cp` di `estrai.sh` con il disco che si riempie a metà (2026-12-04); previsione, `cd` fallito prima di `rm -rf ./*` (2026-12-16)
 
 ### Solo cifre: glob su tutta la stringa, regex con le ancore
 - **Fonte:** [[02-decisioni]] P2, P3; track extra 5
@@ -310,9 +310,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `printf %q`: scrivere argomenti che la shell rilegge uguali
 - **Fonte:** [[13-espansioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ◐ mensile
-- **Forme usate:** aperta, `rm -r "/srv/dati vecchi"` annotato con `echo "$*"` e rilanciato dal registro (2026-12-04)
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-16 ◐ quotidiano (due argomenti giusto; forma prevista `"dati vecchi" "l'anno"`, con l'indizio del carattere singolo arrivato a `dati\ vecchi l\'anno`)
+- **Forme usate:** aperta, `rm -r "/srv/dati vecchi"` annotato con `echo "$*"` e rilanciato dal registro (2026-12-04); previsione, `printf '%q %q\n'` su `dati vecchi` e `l'anno` (2026-12-16)
 
 ### Opzioni corte e lunghe con un valore (`-f archivio`, `--file=archivio`)
 - **Fonte:** [[02-decisioni]] P3
@@ -322,9 +322,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `[[ x == *.tar ]]` confronta testo, non guarda il disco
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ❌ lezione (condizione cambiata al posto del percorso dato a `tar`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-04 ❌ lezione (condizione cambiata al posto del percorso dato a `tar`) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** previsione, `[[ $f == *.tar ]]` su `archivio.tar` e `archivio.tar.gz` senza file sul disco (2026-12-16)
 
 ### Unire stringhe in bash: pezzi attaccati, non `+`
 - **Fonte:** [[02-decisioni]] P3
@@ -522,9 +522,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Port scanner e superficie d'attacco: perché un target con pochi servizi
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`) · 2026-12-16 ◐ quotidiano («bo»; con domande ridotte: `ss -tln`, una sola riga da confrontare, più programmi e più bug)
+- **Forme usate:** aperta, VM con solo `sshd` contro il Mac come bersaglio, porte aperte e superficie d'attacco (2026-12-16)
 
 ### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
 - **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8; [[laboratorio-port-scanner-basi-rete]] D5
@@ -558,9 +558,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Due `nc`: *traditional* vuole `-l -p PORTA`, senza porta il kernel ne sceglie una effimera
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D6
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano · 2026-12-15 ❌ esercizio track 1 step 5 (`nc -p 80 127.0.0.1` per raggiungere la 80: `-p` è la porta sorgente, il `bind` fallisce; la destinazione va dopo l'host)
-- **Forme usate:** crocette, perché `nc -l 5300` ascolta sulla 43147 (2026-12-11)
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano · 2026-12-15 ❌ esercizio track 1 step 5 (`nc -p 80 127.0.0.1` per raggiungere la 80: `-p` è la porta sorgente, il `bind` fallisce; la destinazione va dopo l'host) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** crocette, perché `nc -l 5300` ascolta sulla 43147 (2026-12-11); crocette, errore di `bind` con `nc -p 80 127.0.0.1` (2026-12-16)
 
 ### La «feature apposita» di `nc`: `-z` con un intervallo di porte (OpenBSD); `ncat` non fa scansioni
 - **Fonte:** [[laboratorio-port-scanner]] P3
@@ -654,9 +654,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### systemd: `start` agisce adesso (`Active:`), `enable` all'avvio (`Loaded:`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** crocette, `start` senza `enable`: Apache dopo il riavvio (2026-12-16)
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -664,23 +664,29 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete)
 - **Forme usate:** —
 
+### Docker sul Mac: i container usano il kernel Linux, Colima crea una VM con `dockerd`
+- **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-16 ✅ quotidiano
+- **Forme usate:** aperta, perché `docker version` mostra solo il client e cosa fa Colima (2026-12-16)
+
 ### firewalld: zone, servizi, runtime e permanent (`--permanent` più `--reload`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 («non ho idea di come funziona un firewall»; proposto `--new-zone`; poi comando giusto e previsto da solo che senza `--reload` non vale subito)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 («non ho idea di come funziona un firewall»; proposto `--new-zone`; poi comando giusto e previsto da solo che senza `--reload` non vale subito) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** crocette, `--add-service=http` senza `--permanent` e riavvio (2026-12-16)
 
 ### `/etc/login.defs`: default copiati da `useradd` in `/etc/shadow` alla creazione, non a ogni login
 - **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusto che `remoto`, già esistente, non riceve le scadenze; letti `PASS_MIN_DAYS` e `PASS_MAX_DAYS` come un intervallo da scegliere alla creazione; proposto `PASS_ALWAYS_WARN` per il preavviso, che non è supportato ed è un sì/no; poi `PASS_MAX_DAYS 90` e `PASS_WARN_AGE 5`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusto che `remoto`, già esistente, non riceve le scadenze; letti `PASS_MIN_DAYS` e `PASS_MAX_DAYS` come un intervallo da scegliere alla creazione; proposto `PASS_ALWAYS_WARN` per il preavviso, che non è supportato ed è un sì/no; poi `PASS_MAX_DAYS 90` e `PASS_WARN_AGE 5`) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** crocette, `PASS_MAX_DAYS 90` e l'utente `remoto` già esistente (2026-12-16)
 
 ### `useradd -p` vuole l'hash (`$id$sale$hash`), non la password in chiaro; i campi di `/etc/shadow`
 - **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (piano senza password, scoperto con «con quale password entra?»; letto *encrypted* nel man e previsto da solo che in chiaro non si entra; `openssl-passwd` come comando invece di `openssl passwd`, risolto dalla SYNOPSIS; `-5` SHA-256 invece di `-6`; verifica proposta in `/etc/passwd`, poi trovati da solo 90 e 5 nei campi 5 e 6 di `shadow`; ssh sulla 2230 di Vagrant invece della 2225)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (piano senza password, scoperto con «con quale password entra?»; letto *encrypted* nel man e previsto da solo che in chiaro non si entra; `openssl-passwd` come comando invece di `openssl passwd`, risolto dalla SYNOPSIS; `-5` SHA-256 invece di `-6`; verifica proposta in `/etc/passwd`, poi trovati da solo 90 e 5 nei campi 5 e 6 di `shadow`; ssh sulla 2230 di Vagrant invece della 2225) · 2026-12-16 ✅ quotidiano
+- **Forme usate:** crocette, `useradd -p 1234` e login con `1234` (2026-12-16)
 
 ### Scadenza della password (si ripete, campo 5) contro scadenza dell'account (data assoluta, campo 8)
 - **Fonte:** track 1 step 6 (`esercizi/track-1/6`)
@@ -693,6 +699,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 6 (giusti coppia sul Mac, pubblica sulla Rocky, `authorized_keys`, `ssh-copy-id -i`; chiesto se rifare `ssh-keygen` per ogni utente)
 - **Forme usate:** —
+### umask: `modo & ~umask` in bit, `touch` chiede 0666 e non dà mai la `x`; `touch` su un file esistente cambia solo le date
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-16 ◐ quotidiano (previsto 665 alla creazione, poi 765 dopo `chmod u+x`; spiegato il calcolo in bit, arrivato a 644 e 744; in lettere prima `-rwxrw-rw-`, poi `r--` per gruppo e altri; secondo `touch` giusto)
+- **Forme usate:** previsione, `umask 0022; touch f; chmod u+x f; touch f; ls -l f | cut -c1-10` (2026-12-16)
+
 ### `chgrp` senza root: il proprietario può dare il file solo a un gruppo di cui fa parte
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
 - **Livello:** 0 · **Prossima:** 2026-12-22
@@ -705,9 +717,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime`/`ctime` o di 24 ore
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 7 (previsto che `cat /usr/bin/less` portasse `less` in cima a `ls -u`; visto `relatime` in `findmnt /`, risposta chiesta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 7 (previsto che `cat /usr/bin/less` portasse `less` in cima a `ls -u`; visto `relatime` in `findmnt /`, risposta chiesta) · 2026-12-16 ◐ quotidiano (regola giusta al primo colpo; il perché del default con due domande ridotte: aggiornare l'inode, ogni lettura diventa una scrittura)
+- **Forme usate:** aperta, perché `less` non va in cima a `ls -u` e perché `relatime` è il default (2026-12-16)
 ### Le date di un file: `atime`, `mtime`, `ctime` (cambio dell'inode), `btime`; `utime` è una system call
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
