@@ -768,7 +768,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### L'«oppure» di `find` è `-o`, con le condizioni raggruppate da `\( … \)`; `|` e `$( )` sono della shell
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 12 di `15-soluzioni.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ❌ esercizio track 1 step 7 (`-iname` e `?` = un carattere giusti; per l'oppure scritto `| -iname …` e `"*.$(htm|html)"`; risposta chiesta)
+- **Esiti:** 2026-12-16 ❌ esercizio track 1 step 7 (`-iname` e `?` = un carattere giusti; per l'oppure scritto `| -iname …` e `"*.$(htm|html)"`; risposta chiesta); 2026-12-16 ❌ esercizio 15 (scritto `-name \("*.trace" | "*.strace" \) --delete`, `|` di nuovo al posto di `-o`, parentesi attaccate, un solo `-name`; risposta chiesta)
 - **Forme usate:** —
 ### `find -size N` vuol dire «uguale», arrotondando per eccesso all'unità: `+N` più di, `-1M` solo file vuoti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 13 di `15-soluzioni.pdf`

@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 13/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 14/15 |
 
 ## Implementazione
 
@@ -488,5 +488,19 @@ Scomposizione: `find`, `sort -n`, `head -10`. `find` da solo stampa solo i nomi:
 - `sort -n | tac` equivale a `sort -nr`.
 - `/proc/kcore` in cima: 140737471590400 byte = 128 TiB (esercizio 13).
 - Senza `sudo` i file nelle directory non leggibili mancano senza avviso.
+
+#### Esercizio 15
+
+```
+[remoto@rock-web ~]$ sudo find / \( -name "*.trace" -o -name "*.strace" \) -delete
+[remoto@rock-web ~]$ sudo find / \( -name "*.trace" -o -name "*.strace" \) -print
+[remoto@rock-web ~]$
+```
+
+Tentativi: `-name \("*.trace" | "*.strace" ) --delete` (errore di sintassi di bash su `)`), poi con `\)`: la shell spezza sulla `|`, `find` cerca `(*.trace` e `*.strace` diventa un comando. Errori: `|` al posto di `-o` (come all'esercizio 12), `\(` attaccata al pattern, un solo `-name`, `--delete` invece di `-delete`. La risposta l'ho chiesta.
+
+- `-delete` cancella senza `rm` e senza conferma; in alternativa `-exec rm -f {} +`.
+- `find` valuta da sinistra a destra: `-delete` prima dei test cancella tutto ciò che incontra. Prima si prova con `-print`, su una directory di prova.
+- La verifica con `-print` non stampa niente. La home era già stata svuotata, quindi probabilmente non c'era niente da cancellare.
 
 ## Resoconto
