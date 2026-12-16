@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 7/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 8/15 |
 
 ## Implementazione
 
@@ -362,5 +362,26 @@ Ho scelto apposta `-c`: con `-t` ordina per `ctime`. Il compromesso rispetto a `
 Primo tentativo: `head -5`. Avevo previsto 5 file, ne sono usciti 4: la prima riga di `ls -l` è `total`, la somma dei blocchi in KiB, e `head` conta righe, non file.
 
 Nell'output c'erano due file nati da comandi scritti male: `-ltc` e `trace -o mkfs.trace mkfs.ext4 disco.imgqqq`. `rm -ltc` legge il nome come opzioni (`invalid option -- 'l'`); funzionano `rm ./-ltc` e `rm -- -ltc` (`--` = fine delle opzioni, POSIX). Il secondo nome va tra virgolette, altrimenti la shell lo spezza sugli spazi in cinque argomenti. Cancellati tutti e due.
+
+#### Esercizio 9
+
+```
+[remoto@rock-web ~]$ cat /etc/passwd | cut -d ":" -f1,7 > file
+[remoto@rock-web ~]$ head -5 file
+root:/bin/bash
+bin:/sbin/nologin
+daemon:/sbin/nologin
+adm:/sbin/nologin
+lp:/sbin/nologin
+[remoto@rock-web ~]$ wc -l file /etc/passwd
+  26 file
+  26 /etc/passwd
+  52 total
+```
+
+- In `/etc/passwd` ci sono sette campi separati da `:`: username primo, shell settimo.
+- Il `cat` non serve: `cut -d: -f1,7 /etc/passwd` (*useless use of cat*).
+- `/etc/passwd` contiene solo gli utenti locali. Con LDAP o AD via `sssd` si usa `getent passwd`, che segue `/etc/nsswitch.conf`.
+- `/sbin/nologin` serve agli utenti di sistema, che fanno girare i servizi e non devono fare login: stampa un messaggio ed esce con un codice diverso da 0. `/sbin` per FHS sta per *system binaries*.
 
 ## Resoconto
