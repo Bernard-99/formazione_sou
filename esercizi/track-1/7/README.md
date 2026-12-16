@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 11/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 12/15 |
 
 ## Implementazione
 
@@ -443,5 +443,27 @@ Previsione giusta: da `remoto` escono molti `Permission denied`. `2>/dev/null` d
 - `.htm` è l'estensione a tre caratteri di DOS e Windows. `*.htm?` non lo trova, perché `?` vuole esattamente un carattere; nei glob non c'è un carattere facoltativo.
 - Ho provato `| -iname "*.html"` e `"*.$(htm|html)"`: sono sintassi della shell (pipe e sostituzione di comando), non di `find`. La risposta l'ho chiesta: `-o` (*or*), con le condizioni raggruppate da `\( \)`. Il backslash serve perché le parentesi sono anche sintassi della shell. `-a` ha la precedenza su `-o`, quindi con una terza condizione le parentesi diventano necessarie.
 - Nessun `.htm` sulla VM: quasi tutto in `/usr/share/doc`, più le pagine di Apache (step 6).
+
+#### Esercizio 13
+
+```
+sudo find / -size +1M 2>/dev/null
+```
+
+Primo tentativo: `-size 1M`. Avevo previsto che trovasse un file da 5 MB e non uno da 500 KB: è il contrario.
+
+- Il numero senza segno vuol dire «uguale»: `+` è «più di», `-` «meno di».
+- `find` arrotonda per eccesso all'unità indicata: 500 KiB → 1 MiB, quindi `-size 1M` trova i file tra 1 byte e 1 MiB. Con `+1M` l'arrotondamento non fa danni (1,5 MiB → 2 > 1); `-size -1M` invece trova solo i file vuoti.
+
+Esperimento e conteggio **non lanciati**. Output atteso:
+
+```
+$ find . -maxdepth 1 -size 1M      # dopo dd di grande (5M) e piccolo (500K)
+./piccolo
+$ sudo find / -size +1G 2>/dev/null
+/proc/kcore
+```
+
+Avevo previsto niente sopra 1 GiB, perché il disco è piccolo. `/proc/kcore` (~128T) è la memoria del kernel in formato *core dump*, in un file system virtuale: la dimensione è lo spazio di indirizzi del kernel. Nelle ricerche su tutto il sistema si escludono `/proc` e `/sys`, per esempio con `-xdev`.
 
 ## Resoconto
