@@ -750,6 +750,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-17
 - **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 («non lo so» sull'ultima chiamata di `mkfs`; dal codice di uscita `$?` arrivato a `exit`; il nome vero `exit_group` visto nell'output di `tac`)
 - **Forme usate:** —
+### `ls -l` comincia con la riga `total`: `head -n` conta righe, non file
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 7 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`ls -ltc | head -5`, previsti 5 file; lanciato, contati 4 e riconosciuta da solo la riga `total`)
+- **Forme usate:** —
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
