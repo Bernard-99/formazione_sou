@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 8/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 9/15 |
 
 ## Implementazione
 
@@ -383,5 +383,27 @@ lp:/sbin/nologin
 - Il `cat` non serve: `cut -d: -f1,7 /etc/passwd` (*useless use of cat*).
 - `/etc/passwd` contiene solo gli utenti locali. Con LDAP o AD via `sssd` si usa `getent passwd`, che segue `/etc/nsswitch.conf`.
 - `/sbin/nologin` serve agli utenti di sistema, che fanno girare i servizi e non devono fare login: stampa un messaggio ed esce con un codice diverso da 0. `/sbin` per FHS sta per *system binaries*.
+
+#### Esercizio 10
+
+```
+[remoto@rock-web ~]$ sort -t ":" -k4 -n /etc/passwd
+halt:x:7:0:halt:/sbin:/sbin/halt
+operator:x:11:0:operator:/root:/sbin/nologin
+root:x:0:0:root:/root:/bin/bash
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown
+sync:x:5:0:sync:/sbin:/bin/sync
+bin:x:1:1:bin:/bin:/sbin/nologin
+...
+remoto:x:1000:1000::/home/remoto:/bin/bash
+...
+nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
+```
+
+- Il formato del file è in `man 5 passwd`: la sezione 5 è quella dei formati dei file, mentre `man passwd` apre il comando (sezione 1). Il GID è il quarto campo.
+- Primo tentativo: `sort -n <<< $(cut -d ":" -f4 /etc/passwd)`. Ordina solo i numeri e perde il resto delle righe. È `sort` che deve scegliere il campo: `-t` (separatore) e `-k` (chiave), come `-d` e `-f` di `cut`.
+- Senza `-n` l'ordine è lessicografico: `100`, `1000`, `12`, `2` (previsto giusto).
+- `-k4` va dal campo 4 alla fine della riga; con `-n` non conta perché il numero si ferma al `:`. La forma precisa è `-k4,4`.
+- Avevo previsto `root` in cima: è terzo. Con la chiave uguale, `sort` confronta le righe intere (*last-resort comparison*), quindi `halt` < `operator` < `root`. Con `-s` (*stable*) resta l'ordine del file.
 
 ## Resoconto

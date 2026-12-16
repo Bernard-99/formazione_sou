@@ -755,6 +755,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-17
 - **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`ls -ltc | head -5`, previsti 5 file; lanciato, contati 4 e riconosciuta da solo la riga `total`)
 - **Forme usate:** —
+### `sort -t SEP -k N -n` ordina le righe intere per un campo; a chiave uguale confronta la riga intera (`-s` per tenere l'ordine)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 10 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (prima `cut -f4` passato a `sort -n`, che perde le righe; con l'indizio su `-t`/`-k` arrivato a `sort -t: -k4 -n`; previsto `root` in cima, era terzo, e spiegato da solo il confronto sulla riga intera)
+- **Forme usate:** —
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
