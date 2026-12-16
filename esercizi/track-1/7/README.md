@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 10/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 11/15 |
 
 ## Implementazione
 
@@ -428,5 +428,20 @@ nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
 Previsione giusta: da `remoto` escono molti `Permission denied`. `2>/dev/null` da solo li nasconde ma lascia un risultato incompleto; `sudo` li elimina, va bene perché `find` legge soltanto.
 
 `*.log` non trova tutti i log: su Rocky `/var/log/secure` (accessi `ssh`, `sudo`) e `/var/log/messages` non hanno estensione, e il journal di `systemd` è binario (`*.journal`, si legge con `journalctl`).
+
+#### Esercizio 12
+
+```
+[remoto@rock-web ~]$ sudo find / \( -iname "*.html" -o -iname "*.htm" \) 2>/dev/null
+/var/www/html/index.html
+/usr/share/doc/tzdata/theory.html
+...
+/usr/share/httpd/noindex/index.html
+```
+
+- `-iname` (*insensitive*) trova anche `INDEX.HTML`.
+- `.htm` è l'estensione a tre caratteri di DOS e Windows. `*.htm?` non lo trova, perché `?` vuole esattamente un carattere; nei glob non c'è un carattere facoltativo.
+- Ho provato `| -iname "*.html"` e `"*.$(htm|html)"`: sono sintassi della shell (pipe e sostituzione di comando), non di `find`. La risposta l'ho chiesta: `-o` (*or*), con le condizioni raggruppate da `\( \)`. Il backslash serve perché le parentesi sono anche sintassi della shell. `-a` ha la precedenza su `-o`, quindi con una terza condizione le parentesi diventano necessarie.
+- Nessun `.htm` sulla VM: quasi tutto in `/usr/share/doc`, più le pagine di Apache (step 6).
 
 ## Resoconto
