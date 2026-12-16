@@ -725,6 +725,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (elencato `utime` tra le date; con `stat` l'ha escluso; `ctime` giusto)
 - **Forme usate:** —
+### Date in secondi dall'epoch UTC: `touch -t` intende l'ora locale, il fuso va detto (`-d '… UTC'`); il `ctime` non si imposta
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 2 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`touch -t 197001010000` sembrava giusto con `ls -l`; con `stat -c %X` visto `-3600`, arrivato al fuso da solo; `ctime` all'ora attuale previsto giusto)
+- **Forme usate:** —
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22

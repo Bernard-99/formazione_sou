@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ manca il PDF |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 2/15 |
 
 ## Implementazione
 
@@ -191,5 +191,73 @@ ip6tables-restore
 Install Date: Mon 14 Dec 2026 03:58:34 PM CET
 Build Date  : Wed 20 May 2026 02:47:47 AM CEST
 ```
+
+### Esercizi di `15-soluzioni.pdf`
+
+Lezione 15, «File system: uso» (Sistemi Operativi, UniMoRe). La numerazione è quella del PDF, che salta l'8 e il 10.
+
+1. Si stampi l'insieme dei metadati per i file seguenti: `$HOME`, `/tmp/.X11-unix/X0`, `/dev/sda1`, `/dev/tty0`. Notate delle differenze?
+2. Si crei un file nuovo di contenuto nullo. Leggendo la pagina manuale del comando relativo, si individui un modo per impostare i timestamp al 1/1/1970, ore 00:00.
+3. Si crei la gerarchia di directory `dir1/dir2/dir3`.
+4. Esaminando la pagina di manuale del comando relativo, si individui un modo per forzare la cancellazione di file in maniera batch.
+5. Che cosa fa in più l'opzione `-a` di `cp` rispetto a `--preserve=all`?
+6. Leggendo la pagina di manuale del comando opportuno, si individui un modo per stampare un file «al contrario» (dall'ultima alla prima riga). Si applichi tale metodo per stampare il file `mkfs.trace` al contrario.
+7. Si visualizzino in formato lungo i cinque file più recenti nella directory attuale.
+9. Si produca un file contenente gli username e le shell da essi utilizzate.
+10. Si ordini il file `/etc/passwd`: ordinamento numerico crescente, campo GID. (Nel PDF il testo è numerato 13, la soluzione 10.)
+11. Nell'ipotesi che un file di configurazione verifichi il pattern di shell `*.log`, si individuino tutti i file di log nel sistema.
+12. Si individuino tutti i file HTML nel sistema.
+13. Si individuino tutti i file più grandi di 1MB presenti nell'intero sistema.
+14. Si produca un elenco di tutti i file nel sistema con relativa dimensione. Si ordini l'elenco secondo la dimensione. Si estragga la «top ten» dei file più grandi.
+15. Si individuino tutti i file di estensione `.trace` o `.strace` e li si cancellino forzatamente.
+16. Si cerchi di individuare all'interno della directory `/usr/include` i numeri interi che rappresentano le chiamate di sistema.
+
+#### Esercizio 1
+
+```
+[remoto@rock-web ~]$ for i in "$HOME" "/tmp/.X11-unix/X0" "/dev/sda1" "/dev/tty0"; do stat $i; done
+  File: /home/remoto
+  Size: 156             Blocks: 0          IO Block: 4096   directory
+Device: fd00h/64768d    Inode: 13117845    Links: 4
+...
+stat: cannot statx '/tmp/.X11-unix/X0': No such file or directory
+  File: /dev/sda1
+  Size: 0               Blocks: 0          IO Block: 512    block special file
+Device: 6h/6d   Inode: 309         Links: 1     Device type: 8,1
+...
+  File: /dev/tty0
+  Size: 0               Blocks: 0          IO Block: 4096   character special file
+Device: 6h/6d   Inode: 13          Links: 1     Device type: 4,0
+...
+```
+
+Differenze viste subito: `Device type` solo in `/dev`, `Size: 0` in `/dev`, `X0` assente, e il `Context` SELinux (`unconfined_u` contro `system_u`), che è di Rocky e non del file system. Le altre le ho capite con le domande:
+
+- il **tipo** in fondo alla riga di `Size`: directory, blocchi, caratteri;
+- `Device type` `8,1`: major = driver (`8` → `sd` fra i `Block devices` di `/proc/devices`), minor = unità. Verificato con `ls -l /dev/sda* /dev/tty0 /dev/tty1`;
+- `Device` è dove **sta** il file: `fd00h` = `253,0`, device mapper (LVM); `6h` = `0,6`, `devtmpfs`, file system virtuale, per questo major 0;
+- `X0` è il socket del display `:0` del server X, che su una Rocky minimal non c'è. Avevo detto «display manager»: è il server X, il display manager è la schermata di login che gira sopra. Al posto di `X0` ho cercato un socket con `find / -type s 2>/dev/null | head` e previsto `Size` 0, tipo `socket`, permessi con `s`.
+
+Il comando ha un difetto che qui non si vede: `stat $i` senza virgolette spezza un percorso con spazi.
+
+Approfondimento: [[../../../studio/03-storage/inode|Inode]], sezione sui tipi di file.
+
+#### Esercizio 2
+
+```
+[remoto@rock-web ~]$ touch -d '1970-01-01 00:00 UTC' pino
+[remoto@rock-web ~]$ stat pino
+...
+Access: 1970-01-01 01:00:00.000000000 +0100
+Modify: 1970-01-01 01:00:00.000000000 +0100
+Change: 2026-12-16 14:14:28.820653590 +0100
+ Birth: 2026-12-16 14:00:46.816936544 +0100
+```
+
+Primo tentativo: `touch -t 197001010000 pino`. `ls -l` mostrava `Jan  1  1970`, ma `stat -c '%X %Y %Z' pino` dava `-3600 -3600 1797426046`. `-t` legge la data nel fuso locale (CET, UTC+1), mentre lo 0 dell'epoch è alle 00:00 UTC. Con `-d` la data si scrive in formato libero e il fuso si può indicare.
+
+Previsioni giuste: `atime` e `mtime` a 0, `ctime` all'ora attuale perché `touch` cambia l'inode e il `ctime` non si imposta a mano. `stat` mostra `01:00 +0100` perché stampa nel fuso locale lo stesso istante, 0 secondi.
+
+Per leggere il manuale completo (`info '(coreutils) touch invocation'`): `info` non è installato sulla Rocky minimal, e `dnf` non risolveva `mirrors.rockylinux.org` (DNS della VM, da guardare a parte). Ho letto la pagina su gnu.org. `touch` non si installa da solo: è in `coreutils`.
 
 ## Resoconto
