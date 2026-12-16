@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 2/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 4/15 |
 
 ## Implementazione
 
@@ -259,5 +259,55 @@ Primo tentativo: `touch -t 197001010000 pino`. `ls -l` mostrava `Jan  1  1970`, 
 Previsioni giuste: `atime` e `mtime` a 0, `ctime` all'ora attuale perché `touch` cambia l'inode e il `ctime` non si imposta a mano. `stat` mostra `01:00 +0100` perché stampa nel fuso locale lo stesso istante, 0 secondi.
 
 Per leggere il manuale completo (`info '(coreutils) touch invocation'`): `info` non è installato sulla Rocky minimal, e `dnf` non risolveva `mirrors.rockylinux.org` (DNS della VM, da guardare a parte). Ho letto la pagina su gnu.org. `touch` non si installa da solo: è in `coreutils`.
+
+#### Esercizio 3
+
+```
+[remoto@rock-web ~]$ mkdir -p dir1/dir2/dir3
+[remoto@rock-web ~]$ ls -R dir1
+dir1:
+dir2
+
+dir1/dir2:
+dir3
+
+dir1/dir2/dir3:
+```
+
+`-p` sta per `--parents`: crea anche le directory intermedie che mancano. Le previsioni, tutte giuste:
+
+```
+[remoto@rock-web ~]$ mkdir dir1/dir2/dir3
+mkdir: cannot create directory ‘dir1/dir2/dir3’: File exists
+[remoto@rock-web ~]$ mkdir -p dir1/dir2/dir3; echo $?
+0
+[remoto@rock-web ~]$ rm -r dir1
+[remoto@rock-web ~]$ mkdir dir1/dir2/dir3
+mkdir: cannot create directory ‘dir1/dir2/dir3’: No such file or directory
+[remoto@rock-web ~]$ ls -d dir1
+ls: cannot access 'dir1': No such file or directory
+```
+
+- senza `-p` e senza `dir1`, `mkdir` esce subito con un errore e non crea niente, nemmeno `dir1`;
+- con la gerarchia già presente, senza `-p` dà `File exists`, con `-p` esce con 0: si può rilanciare senza errori.
+- `No such file or directory` cita il percorso intero, ma a mancare è la directory genitrice `dir1/dir2`. `mkdir` riporta l'errore della system call `mkdir()` (`ENOENT`) sul percorso che le ha passato.
+
+#### Esercizio 4
+
+`rm -f` (`--force`): non chiede conferma e non segnala i file che non esistono.
+
+Da `man rm`: senza `-f`, `rm` chiede conferma solo se il file non è scrivibile e lo standard input è un terminale. Previsione giusta: con un file senza permesso di scrittura `rm` chiede conferma, e rispondendo `n` il file resta.
+
+Esperimento **non lanciato**, output atteso:
+
+```
+$ touch prova
+$ chmod a-w prova
+$ rm prova
+rm: remove write-protected regular empty file 'prova'? n
+$ rm -f prova
+$ ls -l prova
+ls: cannot access 'prova': No such file or directory
+```
 
 ## Resoconto
