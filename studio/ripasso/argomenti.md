@@ -760,6 +760,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-17
 - **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (prima `cut -f4` passato a `sort -n`, che perde le righe; con l'indizio su `-t`/`-k` arrivato a `sort -t: -k4 -n`; previsto `root` in cima, era terzo, e spiegato da solo il confronto sulla riga intera)
 - **Forme usate:** —
+### `find / -name "*.log"`: il percorso di partenza va scritto, il pattern va tra virgolette (altrimenti lo espande la shell)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 11 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `find -name *.log`; con le domande trovati da solo `/` e le virgolette, e previsto giusto che `find` riceve `a.log b.log`)
+- **Forme usate:** —
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22

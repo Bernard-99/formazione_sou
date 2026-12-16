@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 9/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 10/15 |
 
 ## Implementazione
 
@@ -405,5 +405,28 @@ nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
 - Senza `-n` l'ordine è lessicografico: `100`, `1000`, `12`, `2` (previsto giusto).
 - `-k4` va dal campo 4 alla fine della riga; con `-n` non conta perché il numero si ferma al `:`. La forma precisa è `-k4,4`.
 - Avevo previsto `root` in cima: è terzo. Con la chiave uguale, `sort` confronta le righe intere (*last-resort comparison*), quindi `halt` < `operator` < `root`. Con `-s` (*stable*) resta l'ordine del file.
+
+#### Esercizio 11
+
+```
+[remoto@rock-web ~]$ sudo find / -name "*.log" 2>/dev/null
+/var/log/audit/audit.log
+/var/log/anaconda/anaconda.log
+...
+/var/log/dnf.log
+/var/log/hawkey.log
+/var/tmp/dnf-remoto-awvjl64k/dnf.log
+...
+/usr/lib/rpm/rpm.log
+```
+
+22 file. Primo tentativo: `find -name *.log`, con due difetti:
+
+- senza percorso GNU `find` parte da `.`: serve `/`;
+- senza virgolette è la shell a espandere `*.log`. Con `a.log` e `b.log` nella directory corrente `find` riceve `-name a.log b.log` e dà errore (`paths must precede expression`). Con un solo file cerca solo quel nome, senza avvisare.
+
+Previsione giusta: da `remoto` escono molti `Permission denied`. `2>/dev/null` da solo li nasconde ma lascia un risultato incompleto; `sudo` li elimina, va bene perché `find` legge soltanto.
+
+`*.log` non trova tutti i log: su Rocky `/var/log/secure` (accessi `ssh`, `sudo`) e `/var/log/messages` non hanno estensione, e il journal di `systemd` è binario (`*.journal`, si legge con `journalctl`).
 
 ## Resoconto
