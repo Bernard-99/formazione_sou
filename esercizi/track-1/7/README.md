@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 14/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ✅ 15/15 |
 
 ## Implementazione
 
@@ -502,5 +502,28 @@ Tentativi: `-name \("*.trace" | "*.strace" ) --delete` (errore di sintassi di ba
 - `-delete` cancella senza `rm` e senza conferma; in alternativa `-exec rm -f {} +`.
 - `find` valuta da sinistra a destra: `-delete` prima dei test cancella tutto ciò che incontra. Prima si prova con `-print`, su una directory di prova.
 - La verifica con `-print` non stampa niente. La home era già stata svuotata, quindi probabilmente non c'era niente da cancellare.
+
+#### Esercizio 16
+
+`/usr/include` contiene gli header C (`.h`), cioè le dichiarazioni per il compilatore. Sulla Rocky minimal c'era solo `python3.9`. Gli header del kernel per lo spazio utente sono nel pacchetto `kernel-headers` (non `kernel-devel`, che serve a compilare moduli). Il nome del pacchetto l'ho chiesto:
+
+```
+[remoto@rock-web ~]$ sudo dnf install kernel-headers
+[remoto@rock-web ~]$ ls /usr/include/asm | head
+amd_hsmp.h
+a.out.h
+...
+```
+
+Ricerca con `grep -r exit_group /usr/include`. Ho previsto giusto più di una riga. Output **non lanciato**, atteso:
+
+```
+/usr/include/asm/unistd_32.h:#define __NR_exit_group 252
+/usr/include/asm/unistd_64.h:#define __NR_exit_group 231
+/usr/include/asm/unistd_x32.h:#define __NR_exit_group (__X32_SYSCALL_BIT + 231)
+/usr/include/asm-generic/unistd.h:#define __NR_exit_group 94
+```
+
+Lo stesso nome ha numeri diversi per ogni architettura: `unistd_64.h` x86_64 (la VM), `unistd_32.h` i386, `unistd_x32.h` x32, `asm-generic` arm64 e riscv. I numeri della VM sono le righe `#define __NR_` di `/usr/include/asm/unistd_64.h`, da `read` (0) in poi.
 
 ## Resoconto
