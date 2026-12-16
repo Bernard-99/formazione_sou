@@ -23,7 +23,7 @@ Seguire passo passo gli esercizi svolti (quindi replicarli) del seguente PDF 15-
 | 4 | Gruppo `foobar` | ✅ `sudo groupadd foobar` |
 | 5 | `foo.log` al gruppo `foobar` | ✅ `sudo chgrp`, senza `sudo` è negato |
 | 6 | Esercizi di `shell_linux.pdf` | ✅ 6/6 |
-| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 12/15 |
+| 7 | Esercizi di `15-soluzioni.pdf` | ⏳ 13/15 |
 
 ## Implementazione
 
@@ -465,5 +465,28 @@ $ sudo find / -size +1G 2>/dev/null
 ```
 
 Avevo previsto niente sopra 1 GiB, perché il disco è piccolo. `/proc/kcore` (~128T) è la memoria del kernel in formato *core dump*, in un file system virtuale: la dimensione è lo spazio di indirizzi del kernel. Nelle ricerche su tutto il sistema si escludono `/proc` e `/sys`, per esempio con `-xdev`.
+
+#### Esercizio 14
+
+```
+[remoto@rock-web ~]$ find / -printf "%s %p\n" 2>/dev/null | sort -n | tac | head -10
+140737471590400 /proc/kcore
+240539311 /boot/initramfs-0-rescue-918a95221cd242af834b5fa3df271612.img
+223542144 /usr/lib/locale/locale-archive.real
+223542144 /usr/lib/locale/locale-archive
+51277620 /usr/lib/firmware/nvidia/ga102/gsp/gsp-570.144.bin.xz
+43277155 /boot/initramfs-5.14.0-687.10.1.el9_8.0.1.x86_64.img
+29243496 /usr/lib64/polkit-1/libmozjs-78.so
+28340224 /var/lib/rpm/rpmdb.sqlite
+25639284 /usr/lib/firmware/nvidia/ga102/gsp/gsp-535.113.01.bin.xz
+17506292 /usr/lib/firmware/mrvl/prestera/mvsw_prestera_fw_arm64-v4.1.img.xz
+```
+
+Scomposizione: `find`, `sort -n`, `head -10`. `find` da solo stampa solo i nomi: con `-printf` si sceglie il formato.
+
+- Primo tentativo: `-printf "%b"`. `%b` è lo spazio **occupato** in blocchi da 512 byte: un file da 5 byte dà 8, perché il file system assegna almeno un blocco da 4096 byte. `%s` è la dimensione **apparente** in byte, come `ls -l` (l'altra è come `du`).
+- `sort -n | tac` equivale a `sort -nr`.
+- `/proc/kcore` in cima: 140737471590400 byte = 128 TiB (esercizio 13).
+- Senza `sudo` i file nelle directory non leggibili mancano senza avviso.
 
 ## Resoconto
