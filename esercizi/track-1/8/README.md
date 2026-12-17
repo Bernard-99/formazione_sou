@@ -25,7 +25,7 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | # | Punto | Stato |
 |---|---|---|
 | 1 | Repo GitHub | — |
-| 2 | `2-1-cleanup` | — |
+| 2 | `2-1-cleanup` | ⏳ provato su `lab-rocky`, manca la spiegazione |
 | 3 | `4-2-naked-variables` | — |
 | 4 | `4-5-positional-parameters` | — |
 | 5 | `6-1-exit-status` | — |
