@@ -19,7 +19,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Caratteri speciali delle regex dimenticati (il punto, le ancore) | 4 | 02 P1 `m.rio`; 02 P2 `^` e `/va.`; 02 P3 `$` |
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
 | Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
-| Redirezione: chi la esegue e quando (la shell, prima del comando) | 4 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07; settimanale 2026-12-14 |
+| Redirezione: chi la esegue e quando (la shell, prima del comando) | 5 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07; settimanale 2026-12-14; `cleanup` 2026-12-17 |
 | Zero iniziale letto come ottale | 4 | 02 P0; 02 P2; quotidiano 2026-12-09; quotidiano 2026-12-15 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
 | Lavoro fermato (Ctrl+Z) creduto terminato | 3 | 25 P0; quotidiano 2026-12-04; `verifica.sh` del port scanner 2026-12-10 |
@@ -353,7 +353,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### La redirezione `>` svuota il file prima che il comando parta (`cmd X > X`)
 - **Fonte:** [[02-decisioni]] P3
 - **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse) · 2026-12-14 ◐ settimanale (detto «saranno sempre 3 righe»; con l'indizio su chi esegue `sort` e `>` arrivato a 0)
+- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse) · 2026-12-14 ◐ settimanale (detto «saranno sempre 3 righe»; con l'indizio su chi esegue `sort` e `>` arrivato a 0) · 2026-12-17 ◐ esercizio track 1 step 8 (`cleanup` da utente: detto «la shell verifica se può leggere»; con la domanda su cosa chiede `>` arrivato a scrittura, troncamento e `cat` mai lanciato)
 - **Forme usate:** previsione, `gzip -dc n.gz > n.gz`, poi `echo "codice $?"` e `wc -c < n.gz` (2026-12-07); previsione, `sort elenco.txt > elenco.txt; wc -l < elenco.txt` (2026-12-14)
 
 ### Il nome non garantisce il contenuto: `file`, `file -z`, `gzip -dc | file -`
@@ -789,4 +789,28 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
 - **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (`head -7 "$a"`, poi `head -7 < "$a"` con `a=$(ls /etc)`; con la previsione su `printf 'uno\ndue\n'` è arrivato a `<<<`)
+- **Forme usate:** —
+
+### Dopo un `cd` assoluto, i nomi relativi si cercano nella cartella corrente
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `cleanup`
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (`cd /var/log; cat /dev/null > messages`: detto che `messages` finisce in `/`; con `pwd` arrivato a `/var/log/messages`)
+- **Forme usate:** —
+
+### Leggere e scrivere sono permessi diversi: `wtmp` (`-rw-rw-r-- root utmp`) lo legge chiunque, `messages` (`-rw-------`) solo root
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `cleanup`
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (detto «entrambi accessibili solo da root»; con `ls -l` arrivato a `last` senza `sudo`)
+- **Forme usate:** —
+
+### Svuotare un file: basta `> file` (o `: > file`); `echo "" > file` lascia il newline
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `cleanup`
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (proposto `echo "" > file`; con la previsione dei byte visto il `\n`, poi `> file` da solo)
+- **Forme usate:** —
+
+### La variabile del `for` non sparisce a fine ciclo: resta l'ultimo valore (in bash niente visibilità di blocco)
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `naked-variables`
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (previsto che dopo `for a in 7 8 9 11` `a` tornasse a 21, «vale solo dentro il for»; con `x=prima; for x in 1 2 3; do :; done; echo "$x"` arrivato all'ultimo valore)
 - **Forme usate:** —
