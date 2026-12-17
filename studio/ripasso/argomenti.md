@@ -154,9 +154,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il risultato su stdout, gli errori su stderr
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ◐ quotidiano
-- **Forme usate:** aperta, `stato-backup.sh` con `VECCHIO`, `CRITICO` e «non riesco a leggere», catturato con `$( )` e `2> /dev/null` (2026-12-03); trova l'errore, `conta.sh` su `/etc/shadow` catturato con `n=$( )` (2026-12-10)
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ◐ quotidiano · 2026-12-17 ◐ quotidiano (codici 0 e 1 giusti; «non ricordo» sul banner; con `cat` e il descrittore 1 arrivato a banner su stdout, `Connection refused` sparito)
+- **Forme usate:** aperta, `stato-backup.sh` con `VECCHIO`, `CRITICO` e «non riesco a leggere», catturato con `$( )` e `2> /dev/null` (2026-12-03); trova l'errore, `conta.sh` su `/etc/shadow` catturato con `n=$( )` (2026-12-10); previsione, `nc -w 2` sulla 22 e sulla 23 con `</dev/null 2>/dev/null` (2026-12-17)
 
 ### Parametro, variabile, valore
 - **Fonte:** [[02-decisioni]] P2 D14
@@ -426,15 +426,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Fidarsi della chiave pubblica che verifica una firma
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D2
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-17 ❌ quotidiano (prima «hai verificato con gnupg»; poi capito che l'attaccante sostituisce anche la chiave; spiegazione chiesta)
+- **Forme usate:** aperta, ISO, `.sig` e `archlinux.asc` dallo stesso mirror e `Good signature` (2026-12-17)
 
 ### Cosa va preso da un canale fidato: la chiave, non la firma
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-17 ❌ quotidiano (detto due volte che va presa la firma, una volta «una chiave basata sulla mia e sulla sua»; spiegazione chiesta)
+- **Forme usate:** aperta, quale dei tre file prendere da un altro canale (2026-12-17)
 
 ### Verificare una firma con `gpg` (WKD, `--verify`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
@@ -444,9 +444,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### A cosa serve la scadenza di una chiave (se perdo chiave e certificato di revoca)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D9
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato a metà)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato a metà) · 2026-12-17 ◐ quotidiano (prima «è un problema»; con il caso peggiore: «valida per sempre», poi «tra due anni non potranno più spacciarsi per me»; non sapeva che la scadenza si sposta)
+- **Forme usate:** aperta, perché la scadenza se tengo la chiave 10 anni (2026-12-17)
 
 ### Certificare una chiave: si firma quella dell'altro (autofirma, `--sign-key`, `--lsign-key`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D10
@@ -562,11 +562,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano · 2026-12-15 ❌ esercizio track 1 step 5 (`nc -p 80 127.0.0.1` per raggiungere la 80: `-p` è la porta sorgente, il `bind` fallisce; la destinazione va dopo l'host) · 2026-12-16 ✅ quotidiano
 - **Forme usate:** crocette, perché `nc -l 5300` ascolta sulla 43147 (2026-12-11); crocette, errore di `bind` con `nc -p 80 127.0.0.1` (2026-12-16)
 
-### La «feature apposita» di `nc`: `-z` con un intervallo di porte (OpenBSD); `ncat` non fa scansioni
+### La «feature apposita» di `nc`: `-z` con un intervallo di porte (netcat OpenBSD e tradizionale, su Debian); `ncat` 7.92 ha `-z` ma una porta sola
 - **Fonte:** [[laboratorio-port-scanner]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-10 ❌ lezione (risposta chiesta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-10 ❌ lezione (risposta chiesta) · 2026-12-17 ◐ quotidiano (prima `-k`; con «zero I/O» arrivato a `-z`; trovato `-z` anche in `ncat`; `nc -z -v debian 20-25` → `Invalid port number`, esce 2; «funziona su una Debian»)
+- **Forme usate:** aperta con esperimento, quale opzione e su quale `nc` (2026-12-17)
 
 ### Uno script con `nc` che torna sempre: stdin da `/dev/null`, `timeout` (124), `-w` per la connessione
 - **Fonte:** [[laboratorio-port-scanner]] P4
@@ -767,9 +767,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### L'«oppure» di `find` è `-o`, con le condizioni raggruppate da `\( … \)`; `|` e `$( )` sono della shell
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 12 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ❌ esercizio track 1 step 7 (`-iname` e `?` = un carattere giusti; per l'oppure scritto `| -iname …` e `"*.$(htm|html)"`; risposta chiesta); 2026-12-16 ❌ esercizio 15 (scritto `-name \("*.trace" | "*.strace" \) --delete`, `|` di nuovo al posto di `-o`, parentesi attaccate, un solo `-name`; risposta chiesta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-16 ❌ esercizio track 1 step 7 (`-iname` e `?` = un carattere giusti; per l'oppure scritto `| -iname …` e `"*.$(htm|html)"`; risposta chiesta); 2026-12-16 ❌ esercizio 15 (scritto `-name \("*.trace" | "*.strace" \) --delete`, `|` di nuovo al posto di `-o`, parentesi attaccate, un solo `-name`; risposta chiesta) · 2026-12-17 ◐ quotidiano (parentesi giuste; «non ho idea» su quali file cancella; con `find . -name '*.txt' -delete` trovato il `-a` implicito, poi «solo i `.tmp`»)
+- **Forme usate:** aperta, cosa cancella `find /var/tmp -name '*.log' -o -name '*.tmp' -delete` (2026-12-17)
 ### `find -size N` vuol dire «uguale», arrotondando per eccesso all'unità: `+N` più di, `-1M` solo file vuoti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 13 di `15-soluzioni.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-24
@@ -780,6 +780,11 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 1 · **Prossima:** 2026-12-31
 - **Esiti:** 2026-12-17 ✅ quotidiano
 - **Forme usate:** crocette, cancellare il file `-ltc` (2026-12-17)
+### `stat`: `Device` è il file system che contiene il file, `Device type` (major,minor) il dispositivo che il file rappresenta
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 1 di `15-soluzioni.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ❌ quotidiano («non ricordo», spiegazione chiesta)
+- **Forme usate:** aperta, `Device` contro `Device type` in `stat /dev/sda` (2026-12-17)
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
