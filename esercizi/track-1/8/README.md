@@ -25,13 +25,13 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | # | Punto | Stato |
 |---|---|---|
 | 1 | Repo GitHub | — |
-| 2 | `02-01-cleanup` | — |
-| 3 | `04-02-naked-variables` | — |
-| 4 | `04-05-positional-parameters` | — |
-| 5 | `06-01-exit-status` | — |
-| 6 | `09-05-am-i-root` | — |
-| 7 | `32-07-progress-bar2` | — |
-| 8 | `37-05-fetch_address` | — |
+| 2 | `2-1-cleanup` | — |
+| 3 | `4-2-naked-variables` | — |
+| 4 | `4-5-positional-parameters` | — |
+| 5 | `6-1-exit-status` | — |
+| 6 | `9-5-am-i-root` | — |
+| 7 | `32-7-progress-bar2` | — |
+| 8 | `37-5-fetch_address` | — |
 
 Ogni esempio ha una cartella col suo numero nella guida, lo script e un `.md` con la spiegazione.
 
