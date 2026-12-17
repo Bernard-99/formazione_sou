@@ -53,7 +53,7 @@ export CAVO
 export NOME
 export LEZIONE
 
-.PHONY: help doctor start \
+.PHONY: help doctor start ssh \
         lab lab-crea lab-distruggi lab-dischi lab-clona lab-stato lab-verifica lab-ostypes \
         rete-crea rete-stato rete-avvia rete-spegni rete-nat rete-pronto \
         rete-istantanea rete-ripristina rete-guasto rete-distruggi rete-test \
@@ -81,6 +81,9 @@ lab-crea:  ## Crea la VM  del lab
 
 start:  ## Avvia la VM scelta: VM=<nome> make start
 	@$(SCRIPTS)/lab.sh avvia
+
+ssh:  ## Entra in ssh nella VM scelta: VM=<nome> [UTENTE=<utente>] make ssh
+	@$(SCRIPTS)/lab.sh ssh
 
 lab-distruggi:  ## Distrugge la VM  del lab
 	@$(SCRIPTS)/lab.sh distruggi

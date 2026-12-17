@@ -40,6 +40,69 @@ cmd_avvia() {
 }
 
 # ─────────────────────────────────────────────────────────────
+# Porta dell'host che VirtualBox inoltra alla porta 22 della VM.
+# Il port forwarding sta in due posti, secondo la prima scheda:
+#   nat        → regola della VM:   Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+#   natnetwork → regola della rete: rock-ssh:tcp:[127.0.0.1]:2225:[192.168.77.3]:22
+#                l'IP della VM è l'indirizzo fisso che il DHCP della rete
+#                associa al suo UUID.
+# ─────────────────────────────────────────────────────────────
+porta_ssh() {
+  local info nic uuid rete ip
+  info="$1"
+  nic="$(sed -n 's/^nic1="\(.*\)"$/\1/p' <<< "$info")"
+
+  case "$nic" in
+    nat)
+      # Campi: nome,protocollo,ip host,porta host,ip guest,porta guest
+      sed -n 's/^Forwarding([0-9]*)="\(.*\)"$/\1/p' <<< "$info" \
+        | awk -F, '$2 == "tcp" && $6 == "22" { print $4; exit }'
+      ;;
+    natnetwork)
+      uuid="$(sed -n 's/^UUID="\(.*\)"$/\1/p' <<< "$info")"
+      rete="$(sed -n 's/^nat-network1="\(.*\)"$/\1/p' <<< "$info")"
+      # Solo l'indirizzo fisso: il lease (dhcpserver findlease) può essere
+      # uno vecchio e scaduto, di prima che l'indirizzo venisse fissato.
+      ip="$(VBoxManage list dhcpservers | awk -v rete="$rete" -v uuid="$uuid" '
+              /^NetworkName:/        { questa = ($2 == rete) }
+              questa && /VM NIC:/    { trovata = (index($0, uuid) > 0) }
+              questa && trovata && /Fixed Address:/ { print $3; exit }')"
+      [[ -n "$ip" ]] || return 0
+      # Righe delle regole: nome:tcp:[ip host]:porta host:[ip guest]:porta guest
+      VBoxManage natnetwork list "$rete" \
+        | awk -F: -v ip="[$ip]" '$2 == "tcp" && $5 == ip && $6 == "22" { print $4; exit }'
+      ;;
+  esac
+}
+
+# ─────────────────────────────────────────────────────────────
+# Entra in ssh nella VM scelta con VM=<nome>, sulla porta giusta
+# ─────────────────────────────────────────────────────────────
+cmd_ssh() {
+  local info state porta
+  if ! info="$(VBoxManage showvminfo "$VM" --machinereadable 2>/dev/null)"; then
+    echo "VM '$VM' non registrata. Quelle disponibili:" >&2
+    VBoxManage list vms | cut -d'"' -f2 | sed 's/^/  /' >&2
+    return 1
+  fi
+
+  porta="$(porta_ssh "$info")"
+  if [[ -z "$porta" ]]; then
+    echo "VM '$VM': nessuna regola di port forwarding verso la porta 22." >&2
+    return 1
+  fi
+
+  state="$(sed -n 's/^VMState="\(.*\)"$/\1/p' <<< "$info")"
+  if [[ "$state" != "running" ]]; then
+    echo "VM '$VM' è '$state': avviala con VM=$VM make start" >&2
+    return 1
+  fi
+
+  echo "ssh -p $porta $UTENTE@127.0.0.1   ($VM)"
+  exec ssh -p "$porta" "$UTENTE@127.0.0.1"
+}
+
+# ─────────────────────────────────────────────────────────────
 # Verifica completa: file .vdi, stato VM, attach al controller
 # ─────────────────────────────────────────────────────────────
 cmd_verifica() {
@@ -167,6 +230,7 @@ Comandi:
   dischi     Crea e attacca i dischi alla VM (aggiungi-dischi.sh)
   clona      Clone collegato di SORGENTE, chiamato VM, dall'istantanea ISTANTANEA
   avvia      Avvia la VM (VM=<nome>, VMSTART=gui|headless|separate)
+  ssh        Entra in ssh nella VM, sulla porta inoltrata (VM=<nome>, UTENTE=<utente>)
   stato      Stato rapido della VM (una riga)
   verifica   Verifica completa: file .vdi, stato VM, attach SATA
   vms        Elenca tutte le VM registrate con il loro stato
@@ -183,6 +247,7 @@ case "${1:-}" in
   dischi)    exec "$SCRIPT_DIR/aggiungi-dischi.sh" ;;
   clona)     cmd_clona ;;
   avvia)     cmd_avvia ;;
+  ssh)       cmd_ssh ;;
   stato)     cmd_stato ;;
   verifica)  cmd_verifica ;;
   vms)       cmd_vms ;;

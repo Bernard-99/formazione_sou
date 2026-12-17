@@ -26,6 +26,8 @@ VMDIR="${VMDIR:-$HOME/VirtualBox VMs}"
 DISCHI_DIR="${DISCHI_DIR:-$VMDIR/lab-dischi}"
 # Tipo di avvio della VM: gui | headless | separate
 VMSTART="${VMSTART:-gui}"
+# Utente con cui entrare in ssh nella VM (make ssh)
+UTENTE="${UTENTE:-remoto}"
 
 # ─────────────────────────────────────────────────────────────
 # Hardware della VM
