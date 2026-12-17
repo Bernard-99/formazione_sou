@@ -27,7 +27,7 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | 1 | Repo GitHub | — |
 | 2 | `2-1-cleanup` | ✅ provato su `lab-rocky`, spiegazione in `cleanup.md` |
 | 3 | `4-2-naked-variables` | ✅ provato su `lab-rocky`, spiegazione in `naked-variables.md` |
-| 4 | `4-5-positional-parameters` | — |
+| 4 | `4-5-positional-parameters` | ✅ provato su `lab-rocky`, spiegazione in `positional-parameters.md` |
 | 5 | `6-1-exit-status` | — |
 | 6 | `9-5-am-i-root` | — |
 | 7 | `32-7-progress-bar2` | — |
