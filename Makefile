@@ -25,7 +25,7 @@ ISODIR ?= $(HOME)/Downloads
 ISO ?= debian-13.7.0-amd64-netinst.iso
 VMDIR ?= $(HOME)/VirtualBox VMs
 DISCHI_DIR ?= $(VMDIR)/lab-dischi
-VMSTART ?= gui
+VMSTART ?= headless
 # lab-clona
 SORGENTE ?=
 ISTANTANEA ?= base

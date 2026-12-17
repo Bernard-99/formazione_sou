@@ -25,7 +25,7 @@ ISO="${ISO:-debian-13.7.0-amd64-netinst.iso}"
 VMDIR="${VMDIR:-$HOME/VirtualBox VMs}"
 DISCHI_DIR="${DISCHI_DIR:-$VMDIR/lab-dischi}"
 # Tipo di avvio della VM: gui | headless | separate
-VMSTART="${VMSTART:-gui}"
+VMSTART="${VMSTART:-headless}"
 # Utente con cui entrare in ssh nella VM (make ssh)
 UTENTE="${UTENTE:-remoto}"
 
