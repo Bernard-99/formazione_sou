@@ -727,19 +727,19 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### Date in secondi dall'epoch UTC: `touch -t` intende l'ora locale, il fuso va detto (`-d '… UTC'`); il `ctime` non si imposta
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 2 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`touch -t 197001010000` sembrava giusto con `ls -l`; con `stat -c %X` visto `-3600`, arrivato al fuso da solo; `ctime` all'ora attuale previsto giusto)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`touch -t 197001010000` sembrava giusto con `ls -l`; con `stat -c %X` visto `-3600`, arrivato al fuso da solo; `ctime` all'ora attuale previsto giusto) · 2026-12-17 ❌ quotidiano (scelto «`%X` conta dalla mezzanotte locale»; `%X` sono secondi dall'epoch UTC, è `-t` a leggere l'ora locale)
+- **Forme usate:** crocette, `-3600` da `touch -t 197001010000` (2026-12-17)
 ### `rm` chiede conferma solo per un file non scrivibile (con stdin su terminale); `-f` la toglie e tace sui file assenti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`rm -f` giusto; alla domanda su quando `rm` chiede conferma ha risposto `sudo rm -f`; con `man rm` arrivato al file senza permesso di scrittura)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (`rm -f` giusto; alla domanda su quando `rm` chiede conferma ha risposto `sudo rm -f`; con `man rm` arrivato al file senza permesso di scrittura) · 2026-12-17 ✅ quotidiano
+- **Forme usate:** crocette, quando `rm` chiede conferma (2026-12-17)
 ### `cp -a` = `-dR --preserve=all`: `-d` copia il link simbolico invece di seguirlo (*no dereference*)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (detto che `-a` «non permette link simbolici», due volte; con la previsione su `cp lnk c1` e `cp -d lnk c2` arrivato a «copia il link stesso»; `--preserve` senza argomento confuso con `all`, poi trovati `context,links,xattr`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (detto che `-a` «non permette link simbolici», due volte; con la previsione su `cp lnk c1` e `cp -d lnk c2` arrivato a «copia il link stesso»; `--preserve` senza argomento confuso con `all`, poi trovati `context,links,xattr`) · 2026-12-17 ✅ quotidiano
+- **Forme usate:** crocette, `cp lnk` contro `cp -d lnk` (2026-12-17)
 ### `strace [opzioni] comando [argomenti]`: il programma da tracciare va nello stesso comando, dopo `strace`
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 6 di `15-soluzioni.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-17
@@ -757,9 +757,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### `sort -t SEP -k N -n` ordina le righe intere per un campo; a chiave uguale confronta la riga intera (`-s` per tenere l'ordine)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 10 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (prima `cut -f4` passato a `sort -n`, che perde le righe; con l'indizio su `-t`/`-k` arrivato a `sort -t: -k4 -n`; previsto `root` in cima, era terzo, e spiegato da solo il confronto sulla riga intera)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (prima `cut -f4` passato a `sort -n`, che perde le righe; con l'indizio su `-t`/`-k` arrivato a `sort -t: -k4 -n`; previsto `root` in cima, era terzo, e spiegato da solo il confronto sulla riga intera) · 2026-12-17 ✅ quotidiano
+- **Forme usate:** previsione, `printf 'b:1\na:1\nc:0\n' | sort -t: -k2 -n` (2026-12-17)
 ### `find / -name "*.log"`: il percorso di partenza va scritto, il pattern va tra virgolette (altrimenti lo espande la shell)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 11 di `15-soluzioni.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-17
@@ -772,9 +772,14 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### `find -size N` vuol dire «uguale», arrotondando per eccesso all'unità: `+N` più di, `-1M` solo file vuoti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 13 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2) · 2026-12-17 ❌ quotidiano (scelto «da 1 MiB in su»: è `+1M`; `1M` è uguale dopo l'arrotondamento, da 1 byte a 1 MiB)
+- **Forme usate:** crocette, cosa trova `-size 1M` (2026-12-17)
+### Nome di file che comincia con `-`: `rm -- -ltc` o `rm ./-ltc` (le virgolette non bastano, le toglie la shell)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 7 di `15-soluzioni.pdf`
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-17 ✅ quotidiano
+- **Forme usate:** crocette, cancellare il file `-ltc` (2026-12-17)
 ### `<` vuole il nome di un file, `<<<` (here-string) il testo; un argomento è un nome, non un contenuto
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 5 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-22
