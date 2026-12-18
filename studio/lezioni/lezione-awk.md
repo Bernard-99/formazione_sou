@@ -25,8 +25,8 @@ banana,kiwi,orange
 | # | Passo | Stato |
 |---|---|---|
 | 1 | Cos'è `awk`: il nome e il ciclo sulle righe | ✅ |
-| 2 | Record e campi: `$0`, `$1`, `NF` | ⏳ |
-| 3 | Il separatore: `-F` e il CSV | — |
+| 2 | Record e campi: `$0`, `$1`, `NF` | ✅ |
+| 3 | Il separatore: `-F` e il CSV | ⏳ |
 | 4 | Il programma: `condizione { azione }` | — |
 | 5 | Le regex come condizione: `/…/` e `~` | — |
 | 6 | `BEGIN`, `END` e `NR` | — |
@@ -67,5 +67,9 @@ Output confermato: ogni riga seguita da `---`.
 ```sh
 awk '{ print NF, $1 }' frutta.csv
 ```
+
+Output confermato: `1` e la riga intera, per tutte e tre le righe. Lo spazio fra `1` e la riga lo mette la virgola di `print`: separa gli argomenti di `print` con `OFS` (*Output Field Separator*, di default `" "`). `print NF $1`, senza virgola, li attaccherebbe (concatenazione).
+
+### Passo 3 — Il separatore: `-F` e il CSV
 
 ## Sintesi
