@@ -24,7 +24,7 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 
 | # | Punto | Stato |
 |---|---|---|
-| 1 | Repo GitHub | — |
+| 1 | Repo GitHub | ✅ script e spiegazioni in `formazione_sou`, `esercizi/track-1/8` |
 | 2 | `2-1-cleanup` | ✅ provato su `lab-rocky`, spiegazione in `cleanup.md` |
 | 3 | `4-2-naked-variables` | ✅ provato su `lab-rocky`, spiegazione in `naked-variables.md` |
 | 4 | `4-5-positional-parameters` | ✅ provato su `lab-rocky`, spiegazione in `positional-parameters.md` |
