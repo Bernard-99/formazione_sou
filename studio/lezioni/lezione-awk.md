@@ -24,8 +24,8 @@ banana,kiwi,orange
 
 | # | Passo | Stato |
 |---|---|---|
-| 1 | Cos'è `awk`: il nome e il ciclo sulle righe | ⏳ |
-| 2 | Record e campi: `$0`, `$1`, `NF` | — |
+| 1 | Cos'è `awk`: il nome e il ciclo sulle righe | ✅ |
+| 2 | Record e campi: `$0`, `$1`, `NF` | ⏳ |
 | 3 | Il separatore: `-F` e il CSV | — |
 | 4 | Il programma: `condizione { azione }` | — |
 | 5 | Le regex come condizione: `/…/` e `~` | — |
@@ -36,5 +36,36 @@ banana,kiwi,orange
 ## Passi
 
 ### Passo 1 — Cos'è `awk`
+
+> **D1.** Cosa stampa `awk '{ print }' frutta.csv`, e perché?
+> **R.** Tutto il file: `print` senza argomenti stampa la riga intera (`$0`). Completamento: stampa *tutte* le righe perché `awk` esegue il programma una volta per ogni riga letta. ✅
+
+- **Il nome:** le iniziali degli autori, Alfred **A**ho, Peter **W**einberger e Brian **K**ernighan, Bell Labs, 1977.
+- **Il concetto:** un linguaggio per scorrere il testo e agire sulle righe che interessano (*pattern scanning and processing*). Il ciclo sulle righe è implicito: si scrive solo cosa fare a ogni riga.
+- **Le virgolette singole:** il programma è un argomento per `awk`; senza apici la shell espanderebbe `$1` prima di passarlo.
+
+```sh
+awk '{ print }' frutta.csv
+awk '{ print; print "---" }' frutta.csv
+```
+
+> **D2.** Dove compaiono i `---` del secondo comando?
+> **R.** Dopo ogni riga, su una riga a sé: il programma gira per ogni riga, e ogni `print` chiude con un a capo (`ORS`). Prima risposta «alla fine di tutto il file» ❌, poi «alla fine della riga» ◐, poi «alla riga sotto» ✅
+
+Output confermato: ogni riga seguita da `---`.
+
+### Passo 2 — Record e campi
+
+> **D3.** Cosa stampa `awk '{ print $1 }' frutta.csv`?
+> **R.** Tutta la riga: il separatore predefinito (`FS = " "`) sono spazi e tabulazioni, e in `frutta.csv` non ce ne sono, quindi ogni riga è un campo solo. Per dividere sulle virgole serve `-F ','`. Prima risposta «la prima colonna» ❌, poi giusta dopo l'indizio sul separatore delle colonne di `ps` e `ls -l`. ✅
+
+- **Record:** l'unità letta a ogni giro, di default una riga (separatore `RS`, *Record Separator*, `"\n"`). Tutto il record è `$0`.
+- **Campo** (*field*): un pezzo del record; `$1`, `$2`, … `$NF`. `$` in awk è un operatore: «il campo numero…».
+- **`NF`** (*Number of Fields*): quanti campi ha il record corrente.
+- **`FS`** (*Field Separator*): di default `" "`, che vale «una o più fra spazi e tabulazioni, ignorando quelle a inizio e fine riga».
+
+```sh
+awk '{ print NF, $1 }' frutta.csv
+```
 
 ## Sintesi

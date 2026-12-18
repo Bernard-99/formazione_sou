@@ -5,6 +5,7 @@
 Valgono per lezioni, problemi ed esercizi dei tutor.
 
 - **Comandi:** i comandi nella VM li lancio io e incollo l'output. Tu lo commenti.
+- **Lessico:** voglio un lessico esatto. Correggi ogni termine sbagliato o impreciso che uso, anche se il resto della risposta è giusto e anche se il senso si capisce: dimmi il termine corretto e in cosa differisce da quello che ho detto (es. «argomenti» al posto di «campi»). Usa tu per primo i termini esatti, senza sinonimi approssimativi. Ogni termine nuovo o corretto entra in `studio/glossario.md`, con una riga e il link all'appunto o alla lezione.
 - **Approfondimenti:** il concetto riusabile va nell'appunto tematico in `studio/`, da creare o aggiornare, con un link `[[nome-file|Titolo]]` dalla lezione. Nella Modalità problema e negli esercizi, solo dopo che l'ho scoperto.
 
 ## Ripasso

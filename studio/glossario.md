@@ -70,6 +70,18 @@ aliases:
 
 **Rete di gestione:** rete riservata all'amministrazione delle macchine, separata da quella di lavoro → [[01-un-cavo|Networking 01]].
 
+**awk:** linguaggio di *pattern scanning and processing*, dalle iniziali di Aho, Weinberger e Kernighan (Bell Labs, 1977); legge l'input un record alla volta ed esegue il programma su ciascuno → [[lezione-awk|Lezione — awk]].
+
+**Record:** in awk, l'unità letta a ogni giro del ciclo; di default una riga (`RS = "\n"`); tutto il record è `$0` → [[lezione-awk|Lezione — awk]].
+
+**Campo (field):** in awk, un pezzo del record, `$1` … `$NF`, separato secondo `FS`. Non va confuso con un argomento → [[lezione-awk|Lezione — awk]].
+
+**Argomento:** parola passata a un comando sulla riga di comando (per `awk`: il programma e i file); in awk stanno in `ARGV`, contati da `ARGC`. Non è un campo → [[parametri-posizionali|Parametri posizionali]].
+
+**FS / OFS / RS / ORS:** separatore di campo e di record, in entrata (*Field/Record Separator*) e in uscita (*Output …*) → [[lezione-awk|Lezione — awk]].
+
+**NF (Number of Fields):** quanti campi ha il record corrente; `$NF` è l'ultimo campo → [[lezione-awk|Lezione — awk]].
+
 ---
 
 ↑ [[00-home|Home]]
