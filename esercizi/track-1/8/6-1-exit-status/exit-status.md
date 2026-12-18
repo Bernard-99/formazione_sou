@@ -32,8 +32,6 @@ exit 113
 
 ## Output atteso
 
-Non lanciato su `lab-rocky`: lo script è banale e l'output si ricava dal codice.
-
 ```
 $ bash exit-status.sh
 hello

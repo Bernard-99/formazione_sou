@@ -49,8 +49,6 @@ Bash ha anche `$EUID`, l'UID **effettivo**. Di solito coincidono; si separano qu
 
 ## Output atteso
 
-Non lanciato su `lab-rocky`: l'output si ricava dal codice.
-
 ```
 $ bash am-i-root.sh
 You are just an ordinary user (but mom loves you just the same).

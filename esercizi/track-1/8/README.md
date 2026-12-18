@@ -28,8 +28,8 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | 2 | `2-1-cleanup` | ✅ provato su `lab-rocky`, spiegazione in `cleanup.md` |
 | 3 | `4-2-naked-variables` | ✅ provato su `lab-rocky`, spiegazione in `naked-variables.md` |
 | 4 | `4-5-positional-parameters` | ✅ provato su `lab-rocky`, spiegazione in `positional-parameters.md` |
-| 5 | `6-1-exit-status` | ✅ spiegazione in `exit-status.md`, non lanciato |
-| 6 | `9-5-am-i-root` | ✅ spiegazione in `am-i-root.md`, non lanciato |
+| 5 | `6-1-exit-status` | ✅ spiegazione in `exit-status.md` |
+| 6 | `9-5-am-i-root` | ✅ spiegazione in `am-i-root.md` |
 | 7 | `32-7-progress-bar2` | — |
 | 8 | `37-5-fetch_address` | — |
 
