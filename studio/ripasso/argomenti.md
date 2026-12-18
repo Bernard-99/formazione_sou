@@ -422,6 +422,18 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-07 ❌ lezione (`let` creduto un produttore di testo) · 2026-12-09 ✅ quotidiano
 - **Forme usate:** crocette, `r=$(let 'x = 3 + 4'); echo "[$r] $x"` (2026-12-09)
 
+### awk: il programma gira una volta per ogni record
+- **Fonte:** [[lezione-awk]] D2
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ❌ lezione (`{ print; print "---" }`: previsto un solo `---` alla fine del file, poi «alla fine della riga»; arrivato a «alla riga sotto», dopo ogni riga)
+- **Forme usate:** —
+
+### awk: il separatore di campo predefinito è lo spazio, non la virgola
+- **Fonte:** [[lezione-awk]] D3
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ❌ lezione (`awk '{ print $1 }'` su un CSV: detto «la prima colonna»; con l'indizio delle colonne di `ps` arrivato a «tutta la riga, serve `-F ','`»; chiamati «argomenti» i campi)
+- **Forme usate:** —
+
 ## Installazione e sistema
 
 ### Fidarsi della chiave pubblica che verifica una firma
