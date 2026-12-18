@@ -832,3 +832,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-21
 - **Esiti:** 2026-12-18 ❌ esercizio track 1 step 8 (detto «l'UID è univoco ed è un numero, il nome una stringa»; l'UID non è univoco, `toor` con UID 0 è root, e conta che è il numero controllato dal kernel; spiegato)
 - **Forme usate:** —
+
+### `kill` manda un segnale al PID indicato; `trap` ne cambia l'azione nel destinatario
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (`trap` chiesto, spiegato; giusto che `USR1` viene sostituito da `exit`, ma creduto che `exit` ricevesse il PID; detto «`kill` deve uccidere»; con «cosa non sa `kill` da solo?» arrivato al destinatario)
+- **Forme usate:** —
+
+### Trappola su `EXIT` e `wait`: niente processi in background lasciati vivi (orfani) dopo lo script
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva)
+- **Forme usate:** —
