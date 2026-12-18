@@ -84,4 +84,18 @@ awk -F ',' '{ print NF, $3 }' frutta.csv
 
 ### Passo 4 — Il programma: `condizione { azione }`
 
+> **D5.** Cosa stampa `awk -F ',' '$1 == "banana"' frutta.csv`?
+> **R.** Solo il terzo record, `banana,kiwi,orange`: è l'unico in cui la condizione è vera, e senza azione awk esegue quella predefinita, `print` (cioè `print $0`). Prima chiesto a cosa servono le graffe, poi «fa un test di confronto» ◐; ridotta la domanda al primo e al terzo record (`0` e `1`), arrivato alla risposta ✅
+
+- **Graffe:** delimitano l'**azione** (*action*), il blocco di istruzioni eseguito sul record.
+- **Condizione** (*pattern*): l'espressione davanti all'azione; l'azione gira solo sui record dove è vera (diversa da `0` e dalla stringa vuota).
+- **Regola** (*rule*): la coppia `condizione { azione }`. Un programma awk è una sequenza di regole, provate in ordine su ogni record.
+- Le due metà sono facoltative, non entrambe: senza condizione l'azione gira su ogni record; senza azione vale `{ print }`.
+- In awk vero e falso sono numeri: un confronto vale `1` o `0`.
+
+```sh
+awk -F ',' '$1 == "banana"' frutta.csv
+awk -F ',' '$1 == "pear" { print "trovata al record", NR }' frutta.csv
+```
+
 ## Sintesi
