@@ -12,7 +12,7 @@ Preparazione all'[esercizio AWK della track extra](../../esercizi/track-extra/6/
 
 Modalità lezione: una domanda per passo, poi la spiegazione, poi il comando da lanciare sulla VM (`lab-rocky`, utente `remoto`). I comandi li lancio io e incollo l'output.
 
-File di prova, da creare sulla VM in `~/awk/`:
+File di prova: [`frutta.csv`](../../esercizi/track-extra/6/frutta.csv), nel repo. Sulla VM si lavora in `~/formazione_sou/esercizi/track-extra/6/`:
 
 ```text
 apple,banana,strawberry
