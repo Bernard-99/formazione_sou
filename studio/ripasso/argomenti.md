@@ -434,6 +434,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-18 ❌ lezione (`awk '{ print $1 }'` su un CSV: detto «la prima colonna»; con l'indizio delle colonne di `ps` arrivato a «tutta la riga, serve `-F ','`»; chiamati «argomenti» i campi)
 - **Forme usate:** —
 
+### awk: `NF` è il numero di campi del record corrente, non un totale
+- **Fonte:** [[lezione-awk]] D4
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ◐ lezione (detto «numero totale di campi»; previsione prima solo descritta, poi coi valori giusti)
+- **Forme usate:** —
+
 ## Installazione e sistema
 
 ### Fidarsi della chiave pubblica che verifica una firma

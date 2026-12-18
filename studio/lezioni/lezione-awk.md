@@ -27,7 +27,7 @@ banana,kiwi,orange
 | 1 | Cos'è `awk`: il nome e il ciclo sulle righe | ✅ |
 | 2 | Record e campi: `$0`, `$1`, `NF` | ✅ |
 | 3 | Il separatore: `-F` e il CSV | ⏳ |
-| 4 | Il programma: `condizione { azione }` | — |
+| 4 | Il programma: `condizione { azione }` | ⏳ |
 | 5 | Le regex come condizione: `/…/` e `~` | — |
 | 6 | `BEGIN`, `END` e `NR` | — |
 | 7 | Il programma in un file: `awk -f` e lo shebang | — |
@@ -71,5 +71,17 @@ awk '{ print NF, $1 }' frutta.csv
 Output confermato: `1` e la riga intera, per tutte e tre le righe. Lo spazio fra `1` e la riga lo mette la virgola di `print`: separa gli argomenti di `print` con `OFS` (*Output Field Separator*, di default `" "`). `print NF $1`, senza virgola, li attaccherebbe (concatenazione).
 
 ### Passo 3 — Il separatore: `-F` e il CSV
+
+> **D4.** Cosa stampa `awk -F ',' '{ print NF, $3 }' frutta.csv`, riga per riga?
+> **R.** `3 strawberry`, `3 lemon`, `3 orange`. Prima risposta generica, «il numero totale di campi e il terzo campo» ◐: `NF` non è un totale, è il numero di campi del record corrente, ricalcolato a ogni riga. Poi i valori concreti ✅
+
+- **`-F`** (*Field separator*): opzione della riga di comando, non del programma; assegna `FS` prima del primo record. Equivale a `-v FS=','` (`-v`, *variable*).
+- Con `FS` di un solo carattere ogni occorrenza chiude un campo: `a,,b` ha 3 campi, il secondo vuoto. Con `FS` di più caratteri, è una regex: `-F '[,;]'`.
+
+```sh
+awk -F ',' '{ print NF, $3 }' frutta.csv
+```
+
+### Passo 4 — Il programma: `condizione { azione }`
 
 ## Sintesi
