@@ -826,3 +826,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 1 · **Prossima:** 2027-01-01
 - **Esiti:** 2026-12-18 ✅ quotidiano
 - **Forme usate:** crocette, `echo "$10"` con `a … j` (2026-12-18)
+
+### Root è l'UID 0, non il nome: il kernel controlla il numero (`$UID`, `$EUID`)
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-18 ❌ esercizio track 1 step 8 (detto «l'UID è univoco ed è un numero, il nome una stringa»; l'UID non è univoco, `toor` con UID 0 è root, e conta che è il numero controllato dal kernel; spiegato)
+- **Forme usate:** —
