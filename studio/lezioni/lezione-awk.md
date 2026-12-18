@@ -95,7 +95,7 @@ awk -F ',' '{ print NF, $3 }' frutta.csv
 
 ```sh
 awk -F ',' '$1 == "banana"' frutta.csv
-awk -F ',' '$1 == "pear" { print "trovata al record", NR }' frutta.csv
+awk -F ',' '$1 == "pear" { print "trovata:", $2 }' frutta.csv
 ```
 
 ## Sintesi
