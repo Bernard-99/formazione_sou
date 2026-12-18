@@ -844,3 +844,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-21
 - **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva)
 - **Forme usate:** —
+
+### Array senza `declare -A`: l'indice è aritmetico, una parola vale 0 e i valori si sovrascrivono
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (giusto chiave-valore come un dizionario; senza `declare -A` previsto «lo considera array normale»; con l'indizio di `$(( Charles ))` detto 0, poi «non stampa nessuno»; con `x=…` assegnata tre volte arrivato a «stampa l'ultimo»)
+- **Forme usate:** —

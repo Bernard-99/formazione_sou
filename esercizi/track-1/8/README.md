@@ -31,7 +31,7 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | 5 | `6-1-exit-status` | ✅ spiegazione in `exit-status.md` |
 | 6 | `9-5-am-i-root` | ✅ spiegazione in `am-i-root.md` |
 | 7 | `32-7-progress-bar2` | ✅ spiegazione in `progress-bar2.md` |
-| 8 | `37-5-fetch_address` | — |
+| 8 | `37-5-fetch_address` | ✅ spiegazione in `fetch_address.md` |
 
 Ogni esempio ha una cartella col suo numero nella guida, lo script e un `.md` con la spiegazione.
 
