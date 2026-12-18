@@ -58,9 +58,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `"$@"` e `"$*"`: i confini fra argomenti
 - **Fonte:** [[01-primo-script]] P2, D21
-- **Livello:** 1 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-03 ✅ settimanale
-- **Forme usate:** aperta, involucro che lancia `"$*"`, poi `$@`, con un percorso che contiene uno spazio (2026-12-03)
+- **Livello:** 2 · **Prossima:** 2027-01-17
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-18 ✅ quotidiano
+- **Forme usate:** aperta, involucro che lancia `"$*"`, poi `$@`, con un percorso che contiene uno spazio (2026-12-03); previsione, `set -- 'a   b' c` con `"["$*"]"` e `"[$*]"` (2026-12-18)
 
 ### Virgolette attraverso due shell (`ssh '…'`)
 - **Fonte:** [[01-primo-script]] P2, P3
@@ -166,9 +166,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `read`: l'ultimo nome prende il resto, `-r` e le barre rovesciate
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 2 · **Prossima:** 2027-01-06
-- **Esiti:** 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-07 ✅ quotidiano
-- **Forme usate:** crocette, `read -r a b <<< "uno due tre"` (2026-12-01); previsione, una riga di `df -P` con `/mnt/mio disco` letta con sei e con sette nomi (2026-12-07)
+- **Livello:** 3 · **Prossima:** a campione nel mensile
+- **Esiti:** 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-07 ✅ quotidiano · 2026-12-18 ✅ quotidiano
+- **Forme usate:** crocette, `read -r a b <<< "uno due tre"` (2026-12-01); previsione, una riga di `df -P` con `/mnt/mio disco` letta con sei e con sette nomi (2026-12-07); crocette, `echo "uno due tre quattro" | { read a b; echo "$b"; }` (2026-12-18)
 
 ### Le parentesi quadre nella sinossi del manuale
 - **Fonte:** [[02-decisioni]] P2
@@ -352,9 +352,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### La redirezione `>` svuota il file prima che il comando parta (`cmd X > X`)
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse) · 2026-12-14 ◐ settimanale (detto «saranno sempre 3 righe»; con l'indizio su chi esegue `sort` e `>` arrivato a 0) · 2026-12-17 ◐ esercizio track 1 step 8 (`cleanup` da utente: detto «la shell verifica se può leggere»; con la domanda su cosa chiede `>` arrivato a scrittura, troncamento e `cat` mai lanciato)
-- **Forme usate:** previsione, `gzip -dc n.gz > n.gz`, poi `echo "codice $?"` e `wc -c < n.gz` (2026-12-07); previsione, `sort elenco.txt > elenco.txt; wc -l < elenco.txt` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-04 ❌ lezione (regex senza `$`: `gzip -dc X > X` nella cartella di destinazione) · 2026-12-07 ◐ quotidiano · 2026-12-07 ❌ lezione (`estrai.sh dati/log.tgz dati` con un `.gz` singolo: previsto che scrivesse in `dati/log` e che l'originale restasse) · 2026-12-14 ◐ settimanale (detto «saranno sempre 3 righe»; con l'indizio su chi esegue `sort` e `>` arrivato a 0) · 2026-12-17 ◐ esercizio track 1 step 8 (`cleanup` da utente: detto «la shell verifica se può leggere»; con la domanda su cosa chiede `>` arrivato a scrittura, troncamento e `cat` mai lanciato) · 2026-12-18 ◐ quotidiano (firma della shell spiegata subito; «si blocca» vago: con l'indizio su `Log cleaned up.` detto che `cat` non parte e lo script prosegue; `$?` = 1 non detto)
+- **Forme usate:** previsione, `gzip -dc n.gz > n.gz`, poi `echo "codice $?"` e `wc -c < n.gz` (2026-12-07); previsione, `sort elenco.txt > elenco.txt; wc -l < elenco.txt` (2026-12-14); aperta, firma dell'errore `cleanup.sh: riga 5: messages: Permesso negato` e sorte di `cat` (2026-12-18)
 
 ### Il nome non garantisce il contenuto: `file`, `file -z`, `gzip -dc | file -`
 - **Fonte:** [[02-decisioni]] P3 D21-D22
@@ -450,9 +450,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Certificare una chiave: si firma quella dell'altro (autofirma, `--sign-key`, `--lsign-key`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D10
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione (firmata la propria chiave)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-06 ❌ lezione (firmata la propria chiave) · 2026-12-18 ❌ quotidiano («non ricordo», spiegazione chiesta)
+- **Forme usate:** aperta, quale chiave firmare per certificare quella di Marco e `--sign-key` contro `--lsign-key` (2026-12-18)
 
 ### Scrivere un'immagine su un dispositivo dal Mac (`diskutil`, `unmountDisk`, `sudo dd`, `rdisk`, `bs`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D12
@@ -486,9 +486,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Filesystem della partizione EFI (FAT, letto dal firmware)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D30
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato) · 2026-12-18 ◐ quotidiano (prima «uno standard di Windows», poi «la legge GRUB»; con l'indizio su chi lancia `grubx64.efi` → «UEFI»)
+- **Forme usate:** aperta, perché FAT32 e non ext4 per la ESP (2026-12-18)
 
 ### Pacchetti per un'installazione su hardware vero (firmware, microcode, fsck, bootloader UEFI)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D33
@@ -498,9 +498,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Perché configurare dentro il chroot e non dalla live (`chroot`, `arch-chroot`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D35; [[laboratorio-installazione-arch]] D37
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione (già trovato nella VM, non ricordato)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-06 ❌ lezione (già trovato nella VM, non ricordato) · 2026-12-18 ◐ quotidiano («la radice deve essere `/mnt`»; con l'indizio su `passwd` → «modifica lo `shadow` della live, serve `/mnt/etc/shadow`»; non detto che la live è in RAM e si perde al riavvio)
+- **Forme usate:** aperta, cosa va storto con `passwd` e `ln -sf … /etc/localtime` dalla live senza chroot (2026-12-18)
 
 ### Cosa configurare nel chroot e in che ordine
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D36
@@ -546,9 +546,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Sottorete: prefisso, maschera, rete (AND) e broadcast (bit host a 1)
 - **Fonte:** [[14-aritmetica]] P1 D19
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-11 ❌ lezione (perché la rete di `192.168.10.37/22` è `192.168.8.0`: «non ho ancora studiato reti», lezione al volo) · 2026-12-14 ❌ quotidiano (rete di `172.16.5.200/23`: scelto `172.16.0.0`, giusta `172.16.4.0`) · 2026-12-14 ✅ quotidiano (maschera di `/20`) · 2026-12-14 ❌ quotidiano (broadcast con gli operatori sui bit: «non lo so, spiegami») · 2026-12-14 ◐ quotidiano (perché 254 host in un `/24`: «per natura»; arrivato al broadcast che raggiunge tutti, poi «il gateway» per l'indirizzo di rete, con la riga `via` arrivato al nome della rete)
-- **Forme usate:** crocette, rete di `172.16.5.200/23` (2026-12-14); crocette, maschera di `/20` (2026-12-14); aperta, broadcast da rete e maschera con gli operatori sui bit (2026-12-14); aperta, i due indirizzi esclusi in un `/24` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-11 ❌ lezione (perché la rete di `192.168.10.37/22` è `192.168.8.0`: «non ho ancora studiato reti», lezione al volo) · 2026-12-14 ❌ quotidiano (rete di `172.16.5.200/23`: scelto `172.16.0.0`, giusta `172.16.4.0`) · 2026-12-14 ✅ quotidiano (maschera di `/20`) · 2026-12-14 ❌ quotidiano (broadcast con gli operatori sui bit: «non lo so, spiegami») · 2026-12-14 ◐ quotidiano (perché 254 host in un `/24`: «per natura»; arrivato al broadcast che raggiunge tutti, poi «il gateway» per l'indirizzo di rete, con la riga `via` arrivato al nome della rete) · 2026-12-18 ✅ quotidiano (maschera, rete, broadcast e host di `10.20.30.200/27`, tutti giusti)
+- **Forme usate:** crocette, rete di `172.16.5.200/23` (2026-12-14); crocette, maschera di `/20` (2026-12-14); aperta, broadcast da rete e maschera con gli operatori sui bit (2026-12-14); aperta, i due indirizzi esclusi in un `/24` (2026-12-14); calcolo completo di `10.20.30.200/27` (2026-12-18)
 
 ### Socket e descrittore: l'oggetto nel kernel e il numero del processo (`socket:[ino]`)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] passo 3
@@ -799,18 +799,30 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Leggere e scrivere sono permessi diversi: `wtmp` (`-rw-rw-r-- root utmp`) lo legge chiunque, `messages` (`-rw-------`) solo root
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `cleanup`
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (detto «entrambi accessibili solo da root»; con `ls -l` arrivato a `last` senza `sudo`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (detto «entrambi accessibili solo da root»; con `ls -l` arrivato a `last` senza `sudo`) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** crocette, `last` da utente con `wtmp` a `-rw-rw-r-- root utmp` (2026-12-18)
 
 ### Svuotare un file: basta `> file` (o `: > file`); `echo "" > file` lascia il newline
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `cleanup`
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (proposto `echo "" > file`; con la previsione dei byte visto il `\n`, poi `> file` da solo)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (proposto `echo "" > file`; con la previsione dei byte visto il `\n`, poi `> file` da solo) · 2026-12-18 ◐ quotidiano (detto subito il newline di `echo ""`; come funziona `> file` senza comando solo dopo l'indizio, con «lo stdin però è vuoto»: lo stdin non c'entra, nessuno scrive)
+- **Forme usate:** aperta, perché `> messages` funziona senza comando e cosa cambia da `echo "" > messages` (2026-12-18)
 
 ### La variabile del `for` non sparisce a fine ciclo: resta l'ultimo valore (in bash niente visibilità di blocco)
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `naked-variables`
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (previsto che dopo `for a in 7 8 9 11` `a` tornasse a 21, «vale solo dentro il for»; con `x=prima; for x in 1 2 3; do :; done; echo "$x"` arrivato all'ultimo valore)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ◐ esercizio track 1 step 8 (previsto che dopo `for a in 7 8 9 11` `a` tornasse a 21, «vale solo dentro il for»; con `x=prima; for x in 1 2 3; do :; done; echo "$x"` arrivato all'ultimo valore) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** crocette, `a=21; for a in 7 9 11; do :; done; echo "$a"` (2026-12-18)
+
+### `$0` è il nome dello script come l'hai scritto (`bash s.sh` → `s.sh`, `./s.sh` → `./s.sh`)
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `positional-parameters`
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-18 ✅ quotidiano
+- **Forme usate:** crocette, `echo "$0"` lanciato con `bash s.sh` (2026-12-18)
+
+### `$10` è `$1` seguito da `0`: dal decimo parametro servono le graffe (`${10}`)
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`), `positional-parameters`
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-18 ✅ quotidiano
+- **Forme usate:** crocette, `echo "$10"` con `a … j` (2026-12-18)
